@@ -14,7 +14,7 @@ export const DEFAULT_PROFILE = {
     'আমি বড় স্বপ্ন দেখা একজন ছাত্র, মাথায় সবসময় কৌতূহল, আর ছোটখাটো সমস্যাকে বড় অ্যাডভেঞ্চারে বানিয়ে ফেলার বিশেষ প্রতিভা আছে!',
   closing_message:
     'আমার ওয়েবসাইটে আসার জন্য অনেক ধন্যবাদ! যেকোনো সময় একটা মেসেজ পাঠাও — নাস্তা শেষ করে আর হোমওয়ার্ক করার ভান করেই উত্তর দেব। 😄',
-  avatar_url: null,
+  avatar_url: '/images/tahim-boss.jpg',
   avatar_path: null,
 }
 
@@ -52,6 +52,44 @@ export const DEFAULT_FUN_CONTENTS = [
 // ইচ্ছাকৃতভাবে খালি রাখা হয়েছে: কখনোই ভুয়া পুরস্কার বা সার্টিফিকেট বানানো হবে না।
 export const DEFAULT_ACHIEVEMENTS = []
 
-export const DEFAULT_CATEGORIES = []
-export const DEFAULT_IMAGES = []
+export const DEFAULT_CATEGORIES = [
+  {
+    id: 'cat-boss',
+    name: 'সিরিয়াস সিইও মোড 😎',
+    slug: 'boss-mode',
+    description: 'গুরুত্বপূর্ণ চিন্তাভাবনার ছবি।',
+    sort_order: 1,
+  },
+  {
+    id: 'cat-funny',
+    name: 'দুষ্টুমি মোড 😜',
+    slug: 'funny-mode',
+    description: 'টিফিন ও খেলার সময়ের মজার ছবি।',
+    sort_order: 2,
+  },
+]
+
+export const DEFAULT_IMAGES = [
+  {
+    id: 'img-funny-1',
+    title: 'হোমওয়ার্ক না করেই পালাচ্ছি! 😜',
+    description:
+      'যখন শুনি আজকে হোমওয়ার্ক নেই — ইটের দেয়ালের সামনেই আমার বিজয়ের হাসি ও দুষ্টুমি পোজ!',
+    image_url: '/images/tahim-funny.jpg',
+    category_id: 'cat-funny',
+    category: { id: 'cat-funny', name: 'দুষ্টুমি মোড 😜', slug: 'funny-mode' },
+    is_published: true,
+  },
+  {
+    id: 'img-boss-1',
+    title: 'ভবিষ্যতের সিইও চিন্তা মোড 😎',
+    description:
+      'খুব সিরিয়াস মুখে ভাবছি — আজকে টিফিনের পর ক্রিকেট খেলবো নাকি লুকোচুরি!',
+    image_url: '/images/tahim-boss.jpg',
+    category_id: 'cat-boss',
+    category: { id: 'cat-boss', name: 'সিরিয়াস সিইও মোড 😎', slug: 'boss-mode' },
+    is_published: true,
+  },
+]
+
 export const DEFAULT_SOCIAL_LINKS = []

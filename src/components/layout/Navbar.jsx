@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
@@ -12,6 +12,20 @@ const NAV_ITEMS = [
 
 export default function Navbar({ name = 'তাহিম', school = 'পাবনা জিলা স্কুল', className = '৩য় শ্রেণি' }) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      if (docHeight <= 0) {
+        setScrollProgress(0)
+        return
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-sm">
@@ -86,6 +100,12 @@ export default function Navbar({ name = 'তাহিম', school = 'পাব�
           </nav>
         </div>
       )}
+
+      <div
+        className="h-[2.5px] bg-navy-800/85 transition-all duration-150 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
     </header>
   )
 }

@@ -77,10 +77,21 @@ export async function fetchPublicPortfolioData() {
     throw new Error(firstError.message || 'Unable to load portfolio data.')
   }
 
+  const dbProfile = profileRes.data
+  const mergedProfile = dbProfile
+    ? {
+        ...DEFAULT_PROFILE,
+        ...dbProfile,
+        avatar_url: dbProfile.avatar_url || DEFAULT_PROFILE.avatar_url,
+      }
+    : DEFAULT_PROFILE
+
+  const hasDbImages = Boolean(imagesRes.data?.length)
+
   return {
-    profile: profileRes.data || DEFAULT_PROFILE,
-    categories: categoriesRes.data || [],
-    images: imagesRes.data || [],
+    profile: mergedProfile,
+    categories: hasDbImages ? categoriesRes.data || [] : DEFAULT_CATEGORIES,
+    images: hasDbImages ? imagesRes.data : DEFAULT_IMAGES,
     achievements: achievementsRes.data || [],
     funContents: funRes.data?.length ? funRes.data : DEFAULT_FUN_CONTENTS,
     socialLinks: socialRes.data || [],

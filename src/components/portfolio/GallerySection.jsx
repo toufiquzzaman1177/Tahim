@@ -45,7 +45,7 @@ export default function GallerySection({ images = [], categories = [], loading =
             <SectionHeading
               eyebrow="আমার গ্যালারি 📸"
               title="ছবি আর মজার সব অ্যাডভেঞ্চার"
-              subtitle="ক্যামেরার সামনে দাঁড়িয়ে তোলা সেরা মুহূর্তগুলো — অ্যাডমিন প্যানেল থেকে সরাসরি এখানে আসে!"
+              subtitle="ক্যামেরার সামনে দাঁড়িয়ে তোলা সেরা মুহূর্তগুলো — ক্লিক করে বড় করে দেখো! 😄"
             />
 
             {activeCategories.length > 0 && (
@@ -56,7 +56,7 @@ export default function GallerySection({ images = [], categories = [], loading =
                     setSelectedCategory('all')
                     setLightboxIndex(null)
                   }}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                     selectedCategory === 'all'
                       ? 'bg-navy-900 text-white shadow-xs'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-sky-border hover:text-navy-900'
@@ -72,7 +72,7 @@ export default function GallerySection({ images = [], categories = [], loading =
                       setSelectedCategory(cat.id)
                       setLightboxIndex(null)
                     }}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                       selectedCategory === cat.id
                         ? 'bg-navy-900 text-white shadow-xs'
                         : 'border border-slate-200 bg-white text-slate-600 hover:border-sky-border hover:text-navy-900'
@@ -123,9 +123,9 @@ export default function GallerySection({ images = [], categories = [], loading =
                         src={item.image_url}
                         alt={item.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                       />
-                      <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-950/75 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-950/75 text-white opacity-0 transition-all duration-200 group-hover:opacity-100">
                         <Maximize2 className="h-4 w-4" />
                       </span>
                     </button>
@@ -162,7 +162,7 @@ export default function GallerySection({ images = [], categories = [], loading =
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="animate-modal-pop relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">

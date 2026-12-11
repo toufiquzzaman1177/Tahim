@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Avatar({ src, alt = 'তাহিম' }) {
+export default function Avatar({ src, alt = 'তাহিম', className = '' }) {
   const [failed, setFailed] = useState(false)
 
   if (src && !failed) {
@@ -9,7 +9,7 @@ export default function Avatar({ src, alt = 'তাহিম' }) {
         src={src}
         alt={alt}
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-500 hover:scale-103"
+        className={`h-full w-full object-cover object-top transition-all duration-500 ${className}`}
       />
     )
   }
