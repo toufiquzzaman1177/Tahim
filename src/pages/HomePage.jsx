@@ -54,6 +54,7 @@ export default function HomePage() {
         name={data.profile?.name}
         school={data.profile?.school}
         className={data.profile?.class_name}
+        avatarUrl={data.profile?.avatar_url}
       />
       <main className="flex-1">
         <HeroSection profile={data.profile} />

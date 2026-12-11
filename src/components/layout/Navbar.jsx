@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import BrandLogo from '../common/BrandLogo'
 
 const NAV_ITEMS = [
   { label: 'হোম', href: '#home' },
@@ -10,7 +11,12 @@ const NAV_ITEMS = [
   { label: 'যোগাযোগ', href: '#contact' },
 ]
 
-export default function Navbar({ name = 'তাহিম', school = 'পাবনা জিলা স্কুল', className = '৩য় শ্রেণি' }) {
+export default function Navbar({
+  name = 'তাহিম',
+  school = 'পাবনা জিলা স্কুল',
+  className = '৩য় শ্রেণি',
+  avatarUrl = '/images/tahim-boss.jpg',
+}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
 
@@ -32,11 +38,9 @@ export default function Navbar({ name = 'তাহিম', school = 'পাব�
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-navy-950 transition-transform duration-200 hover:scale-[1.01]"
+          className="flex items-center gap-2.5 text-navy-950 transition-transform duration-200 hover:scale-[1.02]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-base font-extrabold text-white shadow-xs">
-            ত
-          </span>
+          <BrandLogo src={avatarUrl || '/images/tahim-boss.jpg'} alt={`${name} লোগো`} />
           <div className="leading-tight">
             <span className="block text-base font-bold tracking-tight text-navy-950">{name}</span>
             <span className="block text-[11px] font-medium text-slate-500">

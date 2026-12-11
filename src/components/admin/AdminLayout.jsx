@@ -14,6 +14,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
+import BrandLogo from '../common/BrandLogo'
 
 const TABS = [
   { id: 'overview', label: 'ওভারভিউ', icon: LayoutDashboard },
@@ -46,9 +47,7 @@ export default function AdminLayout({
       <div>
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-extrabold text-navy-950">
-              ত
-            </span>
+            <BrandLogo src="/images/tahim-boss.jpg" alt="তাহিম অ্যাডমিন লোগো" />
             <div>
               <p className="text-sm font-bold text-white">তাহিম অ্যাডমিন</p>
               <p className="text-[11px] text-sky-200/80">পোর্টফোলিও ম্যানেজার</p>
