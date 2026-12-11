@@ -48,7 +48,7 @@ export default function HeroSection({ profile }) {
   const name = profile?.name || 'তাহিম'
   const className = profile?.class_name || '৩য় শ্রেণি'
   const school = profile?.school || 'পাবনা জিলা স্কুল'
-  const location = profile?.location || 'Bansherbada, ঈশ্বরদী, পাবনা'
+  const location = profile?.location || 'বাঁশেরবাদা, ঈশ্বরদী, পাবনা'
   const tagline =
     profile?.tagline || '৩য় শ্রেণির ছাত্র। ভবিষ্যতের সিইও। আপাতত হোমওয়ার্ক এড়িয়ে চলতে ব্যস্ত! 😅'
   const heroIntro =

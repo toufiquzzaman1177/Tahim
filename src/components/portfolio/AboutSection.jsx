@@ -89,7 +89,7 @@ export default function AboutSection({ profile }) {
     {
       icon: MapPin,
       label: 'ঠিকানা',
-      value: profile?.location || 'Bansherbada, ঈশ্বরদী, পাবনা',
+      value: profile?.location || 'বাঁশেরবাদা, ঈশ্বরদী, পাবনা',
     },
   ]
 

@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS public.profile (
   name TEXT NOT NULL DEFAULT 'তাহিম',
   class_name TEXT NOT NULL DEFAULT '৩য় শ্রেণি',
   school TEXT NOT NULL DEFAULT 'পাবনা জিলা স্কুল',
-  location TEXT NOT NULL DEFAULT 'Bansherbada, ঈশ্বরদী, পাবনা',
+  location TEXT NOT NULL DEFAULT 'বাঁশেরবাদা, ঈশ্বরদী, পাবনা',
   tagline TEXT NOT NULL DEFAULT '৩য় শ্রেণির ছাত্র। ভবিষ্যতের সিইও। আপাতত হোমওয়ার্ক এড়িয়ে চলতে ব্যস্ত! 😅',
   hero_intro TEXT NOT NULL DEFAULT 'আমার নিজের ইন্টারনেট দুনিয়ায় স্বাগতম! সকালবেলা ঘুম থেকে উঠে স্কুলে দৌড়ানো, টিফিনের সেরা পরিকল্পনা করা আর বড় বড় স্বপ্নের মাঝেও আমি এই ওয়েবসাইটটা চালাচ্ছি।',
   about_description TEXT NOT NULL DEFAULT 'আমি বড় স্বপ্ন দেখা একজন ছাত্র, মাথায় সবসময় কৌতূহল, আর ছোটখাটো সমস্যাকে বড় অ্যাডভেঞ্চারে বানিয়ে ফেলার বিশেষ প্রতিভা আছে!',
