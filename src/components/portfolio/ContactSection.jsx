@@ -45,10 +45,7 @@ export default function ContactSection({ profile, socialLinks = [] }) {
     }
 
     if (!isSupabaseConfigured) {
-      showToast(
-        'ডাটাবেস এখনো যুক্ত করা হয়নি। মেসেজ পেতে Supabase env ভেরিয়েবল সেট করুন।',
-        'error'
-      )
+      showToast('এই মুহূর্তে মেসেজ পাঠানো যাচ্ছে না। দয়া করে একটু পর আবার চেষ্টা করুন।', 'error')
       return
     }
 

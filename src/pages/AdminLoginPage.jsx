@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
     setError('')
 
     if (!isSupabaseConfigured) {
-      setError('Supabase এনভায়রনমেন্ট ভেরিয়েবল এখনো সেট করা হয়নি।')
+      setError('সার্ভার কনফিগারেশন এখনো সম্পন্ন হয়নি।')
       return
     }
     if (!isValidEmail(email)) {
@@ -67,16 +67,6 @@ export default function AdminLoginPage() {
               <p className="text-xs text-slate-500">শুধুমাত্র অনুমোদিত অ্যাডমিনের প্রবেশের জন্য</p>
             </div>
           </div>
-
-          {!isSupabaseConfigured && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              <p>
-                Supabase এখনো কানেক্ট করা হয়নি। অ্যাডমিন লগইন চালু করতে <code>.env</code> ফাইলে{' '}
-                <code>VITE_SUPABASE_URL</code> এবং <code>VITE_SUPABASE_ANON_KEY</code> যোগ করুন।
-              </p>
-            </div>
-          )}
 
           {error && (
             <div
@@ -129,7 +119,7 @@ export default function AdminLoginPage() {
 
             <button
               type="submit"
-              disabled={submitting || !isSupabaseConfigured}
+              disabled={submitting}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LogIn className="h-4 w-4" />
