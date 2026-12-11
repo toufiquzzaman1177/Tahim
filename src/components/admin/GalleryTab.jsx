@@ -81,11 +81,11 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!form.title.trim()) {
-      showToast('Please enter an image title.', 'error')
+      showToast('ছবির একটি শিরোনাম লিখুন।', 'error')
       return
     }
     if (!editingImage && !selectedFile) {
-      setFileError('Please select a JPG, PNG, or WebP image to upload.')
+      setFileError('আপলোড করার জন্য একটি JPG, PNG বা WebP ছবি নির্বাচন করুন।')
       return
     }
 
@@ -116,7 +116,7 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
         }
 
         onChange(images.map((item) => (item.id === updated.id ? updated : item)))
-        showToast('Gallery image updated!', 'success')
+        showToast('গ্যালারি ছবি আপডেট করা হয়েছে! ✅', 'success')
         resetForm()
       } else {
         const uploaded = await uploadPortfolioImage(selectedFile, 'gallery')
@@ -130,11 +130,11 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
           sort_order: images.length + 1,
         })
         onChange([created, ...images])
-        showToast('Image uploaded to gallery!', 'success')
+        showToast('গ্যালারিতে নতুন ছবি আপলোড হয়েছে! 📸', 'success')
         resetForm()
       }
     } catch (err) {
-      showToast(err.message || 'Failed to save gallery image.', 'error')
+      showToast(err.message || 'ছবি সেভ করা যায়নি।', 'error')
     } finally {
       setSubmitting(false)
     }
@@ -146,9 +146,9 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
       await deletePortfolioImage(img)
       onChange(images.filter((item) => item.id !== img.id))
       if (editingImage?.id === img.id) resetForm()
-      showToast('Image and storage file deleted.', 'info')
+      showToast('ছবি এবং স্টোরেজ ফাইল মুছে ফেলা হয়েছে।', 'info')
     } catch (err) {
-      showToast(err.message || 'Could not delete image.', 'error')
+      showToast(err.message || 'ছবি মুছে ফেলা যায়নি।', 'error')
     } finally {
       setDeletingId(null)
     }
@@ -160,7 +160,7 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
         <form onSubmit={handleSubmit} className="card-surface space-y-4 rounded-2xl p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-navy-950">
-              {editingImage ? 'Edit Gallery Image' : 'Upload New Image'}
+              {editingImage ? 'ছবি এডিট করুন ✏️' : 'নতুন ছবি আপলোড 📸'}
             </h2>
             {editingImage && (
               <button
@@ -169,28 +169,28 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100"
               >
                 <X className="h-3.5 w-3.5" />
-                Cancel
+                বাতিল
               </button>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              {editingImage ? 'Replace Image (Optional)' : 'Image File * (JPG, PNG, WebP • Max 5MB)'}
+            <label className="block text-xs font-bold text-navy-900">
+              {editingImage ? 'নতুন ছবি দিন (ঐচ্ছিক)' : 'ছবি ফাইল * (JPG, PNG, WebP • সর্বোচ্চ ৫MB)'}
             </label>
 
             <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-sky-border bg-sky-soft/60 px-4 py-6 text-center transition-colors hover:bg-sky-soft">
               {previewUrl || editingImage?.image_url ? (
                 <img
                   src={previewUrl || editingImage.image_url}
-                  alt="Preview"
+                  alt="প্রিভিউ"
                   className="mb-3 max-h-44 rounded-lg object-contain"
                 />
               ) : (
                 <Upload className="mb-2 h-7 w-7 text-navy-700" />
               )}
               <span className="text-xs font-semibold text-navy-900">
-                {selectedFile ? selectedFile.name : 'Click to choose an image'}
+                {selectedFile ? selectedFile.name : 'ছবি নির্বাচন করতে ক্লিক করুন'}
               </span>
               <input
                 type="file"
@@ -203,29 +203,25 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Image Title *
-            </label>
+            <label className="block text-xs font-bold text-navy-900">ছবির শিরোনাম *</label>
             <input
               type="text"
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              placeholder="e.g. Science Fair Rocket Sketch"
+              placeholder="যেমন: আমার আঁকা রকেটের ছবি"
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Category
-            </label>
+            <label className="block text-xs font-bold text-navy-900">ক্যাটাগরি</label>
             <select
               value={form.category_id}
               onChange={(e) => setForm((p) => ({ ...p, category_id: e.target.value }))}
               className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
             >
-              <option value="">Uncategorized</option>
+              <option value="">ক্যাটাগরি ছাড়া</option>
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
                   {cat.name}
@@ -235,14 +231,12 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Description / Caption
-            </label>
+            <label className="block text-xs font-bold text-navy-900">বিবরণ / ক্যাপশন</label>
             <textarea
               rows={3}
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-              placeholder="Optional funny or helpful caption..."
+              placeholder="ছবির সাথে মজার কোনো ক্যাপশন লিখুন..."
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
             />
           </div>
@@ -254,7 +248,7 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
               onChange={(e) => setForm((p) => ({ ...p, is_published: e.target.checked }))}
               className="h-4 w-4 rounded border-slate-300 text-navy-900"
             />
-            Published (visible on public portfolio)
+            পাবলিক পোর্টফোলিওতে প্রকাশ করুন
           </label>
 
           <button
@@ -265,11 +259,11 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
             <ImagePlus className="h-4 w-4" />
             {submitting
               ? editingImage
-                ? 'Updating...'
-                : 'Uploading...'
+                ? 'আপডেট হচ্ছে...'
+                : 'আপলোড হচ্ছে...'
               : editingImage
-                ? 'Save Changes'
-                : 'Upload to Gallery'}
+                ? 'পরিবর্তন সেভ করুন'
+                : 'গ্যালারিতে আপলোড করুন'}
           </button>
         </form>
       </div>
@@ -278,16 +272,18 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
         <div className="card-surface rounded-2xl p-6">
           <div className="flex items-center justify-between border-b border-slate-200 pb-4">
             <div>
-              <h2 className="text-base font-bold text-navy-950">Uploaded Images ({images.length})</h2>
+              <h2 className="text-base font-bold text-navy-950">
+                আপলোড করা ছবি ({images.length})
+              </h2>
               <p className="text-xs text-slate-500">
-                Deleting an image also removes its file from Supabase Storage.
+                কোনো ছবি ডিলিট করলে Supabase Storage থেকেও ফাইলটি মুছে যাবে।
               </p>
             </div>
           </div>
 
           {images.length === 0 ? (
             <p className="py-10 text-center text-sm text-slate-500">
-              No gallery images uploaded yet. Use the form on the left to upload your first photo.
+              এখনো কোনো ছবি আপলোড করা হয়নি। বাম পাশের ফর্ম দিয়ে প্রথম ছবি আপলোড করুন।
             </p>
           ) : (
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -312,11 +308,11 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
                     >
                       {img.is_published ? (
                         <>
-                          <Eye className="h-3 w-3" /> Published
+                          <Eye className="h-3 w-3" /> প্রকাশিত
                         </>
                       ) : (
                         <>
-                          <EyeOff className="h-3 w-3" /> Hidden
+                          <EyeOff className="h-3 w-3" /> লুকানো
                         </>
                       )}
                     </span>
@@ -340,7 +336,7 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-sky-soft"
                       >
                         <Pencil className="h-3.5 w-3.5" />
-                        Edit
+                        এডিট
                       </button>
                       <button
                         type="button"
@@ -349,7 +345,7 @@ export default function GalleryTab({ images = [], categories = [], onChange }) {
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        {deletingId === img.id ? 'Deleting...' : 'Delete'}
+                        {deletingId === img.id ? 'মুছছে...' : 'ডিলিট'}
                       </button>
                     </div>
                   </div>

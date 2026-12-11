@@ -34,7 +34,7 @@ export default function FunCornerTab({ funContents = [], onChange }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!form.label.trim() || !form.content.trim()) {
-      showToast('Both label and funny content are required.', 'error')
+      showToast('লেবেল ও মজার কথা দুটোই লিখতে হবে।', 'error')
       return
     }
 
@@ -50,15 +50,15 @@ export default function FunCornerTab({ funContents = [], onChange }) {
       if (editingId) {
         const updated = await updateFunContent(editingId, payload)
         onChange(funContents.map((f) => (f.id === updated.id ? updated : f)))
-        showToast('Fun Corner item updated!', 'success')
+        showToast('মজার নোট আপডেট হয়েছে!', 'success')
       } else {
         const created = await createFunContent(payload)
         onChange([...funContents, created])
-        showToast('Fun Corner item added!', 'success')
+        showToast('নতুন মজার নোট যোগ হয়েছে! 🎉', 'success')
       }
       reset()
     } catch (err) {
-      showToast(err.message || 'Failed to save Fun Corner item.', 'error')
+      showToast(err.message || 'সেভ করা যায়নি।', 'error')
     } finally {
       setSaving(false)
     }
@@ -69,9 +69,9 @@ export default function FunCornerTab({ funContents = [], onChange }) {
       await deleteFunContent(id)
       onChange(funContents.filter((f) => f.id !== id))
       if (editingId === id) reset()
-      showToast('Fun Corner item removed.', 'info')
+      showToast('মজার নোট মুছে ফেলা হয়েছে।', 'info')
     } catch (err) {
-      showToast(err.message || 'Could not remove item.', 'error')
+      showToast(err.message || 'মুছে ফেলা যায়নি।', 'error')
     }
   }
 
@@ -81,7 +81,7 @@ export default function FunCornerTab({ funContents = [], onChange }) {
         <form onSubmit={handleSubmit} className="card-surface space-y-4 rounded-2xl p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-navy-950">
-              {editingId ? 'Edit Fun Note' : 'Add Fun Corner Note'}
+              {editingId ? 'মজার নোট এডিট' : 'নতুন মজার নোট যোগ করুন 😄'}
             </h2>
             {editingId && (
               <button
@@ -89,43 +89,37 @@ export default function FunCornerTab({ funContents = [], onChange }) {
                 onClick={reset}
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100"
               >
-                <X className="h-3.5 w-3.5" /> Cancel
+                <X className="h-3.5 w-3.5" /> বাতিল
               </button>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Badge Label *
-            </label>
+            <label className="block text-xs font-bold text-navy-900">ব্যাজ লেবেল *</label>
             <input
               type="text"
               value={form.label}
               onChange={(e) => setForm((p) => ({ ...p, label: e.target.value }))}
-              placeholder="e.g. Future Plan"
+              placeholder="যেমন: ভবিষ্যৎ পরিকল্পনা 🚀"
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Funny Statement *
-            </label>
+            <label className="block text-xs font-bold text-navy-900">মজার কথা *</label>
             <textarea
               rows={3}
               value={form.content}
               onChange={(e) => setForm((p) => ({ ...p, content: e.target.value }))}
-              placeholder="e.g. Future plan: Become successful before my homework finishes."
+              placeholder="যেমন: হোমওয়ার্ক শেষ হওয়ার আগেই সফল হয়ে যাওয়া!"
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Display Order
-            </label>
+            <label className="block text-xs font-bold text-navy-900">দেখানোর ক্রম</label>
             <input
               type="number"
               value={form.sort_order}
@@ -141,7 +135,7 @@ export default function FunCornerTab({ funContents = [], onChange }) {
               onChange={(e) => setForm((p) => ({ ...p, is_published: e.target.checked }))}
               className="h-4 w-4 rounded border-slate-300 text-navy-900"
             />
-            Published on portfolio
+            পোর্টফোলিওতে প্রকাশ করুন
           </label>
 
           <button
@@ -150,7 +144,7 @@ export default function FunCornerTab({ funContents = [], onChange }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:opacity-60"
           >
             <Smile className="h-4 w-4" />
-            {saving ? 'Saving...' : editingId ? 'Update Fun Note' : 'Add Fun Note'}
+            {saving ? 'সেভ হচ্ছে...' : editingId ? 'নোট আপডেট করুন' : 'নোট যোগ করুন'}
           </button>
         </form>
       </div>
@@ -158,11 +152,13 @@ export default function FunCornerTab({ funContents = [], onChange }) {
       <div className="lg:col-span-7">
         <div className="card-surface rounded-2xl p-6">
           <h2 className="border-b border-slate-200 pb-4 text-base font-bold text-navy-950">
-            Fun Corner Entries ({funContents.length})
+            মজার কর্নারের আইটেম ({funContents.length})
           </h2>
 
           {funContents.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">No Fun Corner entries yet.</p>
+            <p className="py-10 text-center text-sm text-slate-500">
+              এখনো কোনো মজার নোট যোগ করা হয়নি।
+            </p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {funContents.map((item) => (
@@ -181,11 +177,11 @@ export default function FunCornerTab({ funContents = [], onChange }) {
                       >
                         {item.is_published ? (
                           <>
-                            <Eye className="h-3 w-3" /> Published
+                            <Eye className="h-3 w-3" /> প্রকাশিত
                           </>
                         ) : (
                           <>
-                            <EyeOff className="h-3 w-3" /> Hidden
+                            <EyeOff className="h-3 w-3" /> লুকানো
                           </>
                         )}
                       </span>
@@ -198,14 +194,14 @@ export default function FunCornerTab({ funContents = [], onChange }) {
                       onClick={() => startEdit(item)}
                       className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-sky-soft"
                     >
-                      <Pencil className="h-3.5 w-3.5" /> Edit
+                      <Pencil className="h-3.5 w-3.5" /> এডিট
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(item.id)}
                       className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
                     >
-                      <Trash2 className="h-3.5 w-3.5" /> Delete
+                      <Trash2 className="h-3.5 w-3.5" /> ডিলিট
                     </button>
                   </div>
                 </li>

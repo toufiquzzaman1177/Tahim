@@ -12,13 +12,17 @@ export function isValidHttpUrl(value) {
 }
 
 export function slugify(text) {
-  return String(text || '')
+  const ascii = String(text || '')
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
+
+  if (ascii) return ascii
+  const raw = String(text || '').trim()
+  return raw ? `cat-${Date.now().toString(36)}` : ''
 }
 
 export function validateContactForm({ senderName, senderEmail, subject, message }) {
@@ -29,16 +33,16 @@ export function validateContactForm({ senderName, senderEmail, subject, message 
   const msg = (message || '').trim()
 
   if (name.length < 2 || name.length > 100) {
-    errors.senderName = 'Please enter your name (2 to 100 characters).'
+    errors.senderName = 'দয়া করে তোমার নাম লিখো (২ থেকে ১০০ অক্ষরের মধ্যে)।'
   }
   if (!isValidEmail(email) || email.length > 160) {
-    errors.senderEmail = 'Please enter a valid email address.'
+    errors.senderEmail = 'একটি সঠিক ইমেইল ঠিকানা লিখো।'
   }
   if (subj.length > 150) {
-    errors.subject = 'Subject must be 150 characters or fewer.'
+    errors.subject = 'বিষয় ১৫০ অক্ষরের মধ্যে হতে হবে।'
   }
   if (msg.length < 5 || msg.length > 2000) {
-    errors.message = 'Please write a message between 5 and 2000 characters.'
+    errors.message = 'দয়া করে ৫ থেকে ২০০০ অক্ষরের মধ্যে একটি বার্তা লিখো।'
   }
 
   return {

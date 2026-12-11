@@ -76,9 +76,9 @@ export default function ProfileTab({ profile, onUpdated }) {
       setSelectedFile(null)
       setPreviewUrl(null)
       onUpdated(updated)
-      showToast('Profile picture updated successfully!', 'success')
+      showToast('প্রোফাইল ছবি সফলভাবে আপডেট হয়েছে! 🎉', 'success')
     } catch (err) {
-      showToast(err.message || 'Failed to upload profile picture.', 'error')
+      showToast(err.message || 'প্রোফাইল ছবি আপলোড করা যায়নি।', 'error')
     } finally {
       setUploadingAvatar(false)
     }
@@ -98,9 +98,9 @@ export default function ProfileTab({ profile, onUpdated }) {
         await deletePortfolioStorageFile(oldPath).catch(() => {})
       }
       onUpdated(updated)
-      showToast('Profile picture removed.', 'info')
+      showToast('প্রোফাইল ছবি মুছে ফেলা হয়েছে।', 'info')
     } catch (err) {
-      showToast(err.message || 'Could not remove profile picture.', 'error')
+      showToast(err.message || 'প্রোফাইল ছবি মুছে ফেলা যায়নি।', 'error')
     } finally {
       setUploadingAvatar(false)
     }
@@ -109,7 +109,7 @@ export default function ProfileTab({ profile, onUpdated }) {
   const handleSaveProfile = async (e) => {
     e.preventDefault()
     if (!form.name.trim() || !form.class_name.trim() || !form.school.trim() || !form.location.trim()) {
-      showToast('Name, Class, School, and Location are required.', 'error')
+      showToast('নাম, শ্রেণি, স্কুল এবং ঠিকানা অবশ্যই পূরণ করতে হবে।', 'error')
       return
     }
     try {
@@ -125,9 +125,9 @@ export default function ProfileTab({ profile, onUpdated }) {
         closing_message: form.closing_message.trim(),
       })
       onUpdated(updated)
-      showToast('Profile information saved!', 'success')
+      showToast('প্রোফাইলের তথ্য সেভ করা হয়েছে! ✅', 'success')
     } catch (err) {
-      showToast(err.message || 'Failed to save profile.', 'error')
+      showToast(err.message || 'প্রোফাইল সেভ করা যায়নি।', 'error')
     } finally {
       setSavingProfile(false)
     }
@@ -137,19 +137,19 @@ export default function ProfileTab({ profile, onUpdated }) {
     <div className="grid gap-8 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <div className="card-surface rounded-2xl p-6">
-          <h2 className="text-base font-bold text-navy-950">Profile Picture</h2>
+          <h2 className="text-base font-bold text-navy-950">প্রোফাইল ছবি 📸</h2>
           <p className="mt-1 text-xs text-slate-500">
-            JPG, PNG, or WebP up to 5 MB. Replaces previous image cleanly in storage.
+            JPG, PNG বা WebP (সর্বোচ্চ ৫ MB)। নতুন ছবি দিলে আগের ফাইলটি স্টোরেজ থেকে মুছে যাবে।
           </p>
 
           <div className="mt-5 aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-sky-soft">
-            <Avatar src={previewUrl || profile?.avatar_url} alt="Profile preview" />
+            <Avatar src={previewUrl || profile?.avatar_url} alt="প্রোফাইল প্রিভিউ" />
           </div>
 
           <div className="mt-4 space-y-3">
             <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-sky-soft">
               <Upload className="h-4 w-4" />
-              <span>Choose New Photo</span>
+              <span>নতুন ছবি বাছুন</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -167,7 +167,7 @@ export default function ProfileTab({ profile, onUpdated }) {
                 onClick={handleAvatarUpload}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 disabled:opacity-60"
               >
-                {uploadingAvatar ? 'Uploading...' : 'Upload & Save Photo'}
+                {uploadingAvatar ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড ও সেভ করুন'}
               </button>
             )}
 
@@ -179,7 +179,7 @@ export default function ProfileTab({ profile, onUpdated }) {
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                Remove Current Photo
+                বর্তমান ছবি মুছুন
               </button>
             )}
           </div>
@@ -189,17 +189,15 @@ export default function ProfileTab({ profile, onUpdated }) {
       <div className="lg:col-span-8">
         <form onSubmit={handleSaveProfile} className="card-surface space-y-5 rounded-2xl p-6 sm:p-8">
           <div>
-            <h2 className="text-base font-bold text-navy-950">Personal &amp; Section Copy</h2>
+            <h2 className="text-base font-bold text-navy-950">ব্যক্তিগত তথ্য ও সেকশন লেখা ✏️</h2>
             <p className="mt-1 text-xs text-slate-500">
-              Updates the Hero, About Me, and Contact closing sections on the public portfolio.
+              এখান থেকে হোম, আমার কথা এবং যোগাযোগ সেকশনের লেখা আপডেট করা যাবে।
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-                Name *
-              </label>
+              <label className="block text-xs font-bold text-navy-900">নাম *</label>
               <input
                 type="text"
                 value={form.name}
@@ -210,9 +208,7 @@ export default function ProfileTab({ profile, onUpdated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-                Class *
-              </label>
+              <label className="block text-xs font-bold text-navy-900">শ্রেণি *</label>
               <input
                 type="text"
                 value={form.class_name}
@@ -223,9 +219,7 @@ export default function ProfileTab({ profile, onUpdated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-                School *
-              </label>
+              <label className="block text-xs font-bold text-navy-900">স্কুল *</label>
               <input
                 type="text"
                 value={form.school}
@@ -236,9 +230,7 @@ export default function ProfileTab({ profile, onUpdated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-                Location *
-              </label>
+              <label className="block text-xs font-bold text-navy-900">ঠিকানা *</label>
               <input
                 type="text"
                 value={form.location}
@@ -250,9 +242,7 @@ export default function ProfileTab({ profile, onUpdated }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Hero Funny Tagline
-            </label>
+            <label className="block text-xs font-bold text-navy-900">হিরো মজার ট্যাগলাইন</label>
             <input
               type="text"
               value={form.tagline}
@@ -262,9 +252,7 @@ export default function ProfileTab({ profile, onUpdated }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Hero Introduction
-            </label>
+            <label className="block text-xs font-bold text-navy-900">হিরো পরিচিতি</label>
             <textarea
               rows={3}
               value={form.hero_intro}
@@ -274,9 +262,7 @@ export default function ProfileTab({ profile, onUpdated }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              About Me Description
-            </label>
+            <label className="block text-xs font-bold text-navy-900">আমার কথা বিবরণ</label>
             <textarea
               rows={3}
               value={form.about_description}
@@ -286,9 +272,7 @@ export default function ProfileTab({ profile, onUpdated }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Contact Section Closing Message
-            </label>
+            <label className="block text-xs font-bold text-navy-900">যোগাযোগের বিদায়ী বার্তা</label>
             <textarea
               rows={2}
               value={form.closing_message}
@@ -304,7 +288,7 @@ export default function ProfileTab({ profile, onUpdated }) {
               className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
-              {savingProfile ? 'Saving...' : 'Save Profile Changes'}
+              {savingProfile ? 'সেভ হচ্ছে...' : 'পরিবর্তন সেভ করুন'}
             </button>
           </div>
         </form>

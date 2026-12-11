@@ -50,7 +50,11 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Navbar name={data.profile?.name} />
+      <Navbar
+        name={data.profile?.name}
+        school={data.profile?.school}
+        className={data.profile?.class_name}
+      />
       <main className="flex-1">
         <HeroSection profile={data.profile} />
         <AboutSection profile={data.profile} />

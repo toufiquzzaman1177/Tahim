@@ -9,7 +9,7 @@ export default function EmptyState({ icon: Icon, title, description, note }) {
       <h3 className="text-lg font-bold tracking-tight text-navy-900">{title}</h3>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">{description}</p>
       {note && (
-        <p className="mt-4 inline-block rounded-full border border-sky-border bg-sky-soft px-3.5 py-1 font-serif text-xs italic text-navy-800">
+        <p className="mt-4 inline-block rounded-full border border-sky-border bg-sky-soft px-4 py-1.5 font-serif text-xs italic text-navy-800">
           {note}
         </p>
       )}

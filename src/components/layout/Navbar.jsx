@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Fun Corner', href: '#fun-corner' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'হোম', href: '#home' },
+  { label: 'আমার কথা', href: '#about' },
+  { label: 'গ্যালারি', href: '#gallery' },
+  { label: 'অর্জন', href: '#achievements' },
+  { label: 'মজার কর্নার', href: '#fun-corner' },
+  { label: 'যোগাযোগ', href: '#contact' },
 ]
 
-export default function Navbar({ name = 'Tahim' }) {
+export default function Navbar({ name = 'তাহিম', school = 'পাবনা জিলা স্কুল', className = '৩য় শ্রেণি' }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -18,25 +18,25 @@ export default function Navbar({ name = 'Tahim' }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-navy-950 transition-opacity hover:opacity-85"
+          className="flex items-center gap-2.5 text-navy-950 transition-transform duration-200 hover:scale-[1.01]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-sm font-extrabold text-white shadow-xs">
-            T
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-base font-extrabold text-white shadow-xs">
+            ত
           </span>
           <div className="leading-tight">
             <span className="block text-base font-bold tracking-tight text-navy-950">{name}</span>
             <span className="block text-[11px] font-medium text-slate-500">
-              Class 3 &bull; Pabna Zila School
+              {className} &bull; {school}
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="প্রধান নেভিগেশন">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-sky-soft hover:text-navy-900"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-sky-soft hover:text-navy-900"
             >
               {item.label}
             </a>
@@ -46,9 +46,9 @@ export default function Navbar({ name = 'Tahim' }) {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="#contact"
-            className="rounded-xl bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
+            className="rounded-xl bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-800"
           >
-            Say Hello
+            হ্যালো বলো 👋
           </a>
         </div>
 
@@ -56,7 +56,7 @@ export default function Navbar({ name = 'Tahim' }) {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-navy-900 transition-colors hover:bg-sky-soft md:hidden"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={mobileOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -65,13 +65,13 @@ export default function Navbar({ name = 'Tahim' }) {
 
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+          <nav className="flex flex-col gap-1" aria-label="মোবাইল নেভিগেশন">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-sky-soft hover:text-navy-900"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-soft hover:text-navy-900"
               >
                 {item.label}
               </a>
@@ -81,7 +81,7 @@ export default function Navbar({ name = 'Tahim' }) {
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-xl bg-navy-900 px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
-              Say Hello
+              হ্যালো বলো 👋
             </a>
           </nav>
         </div>

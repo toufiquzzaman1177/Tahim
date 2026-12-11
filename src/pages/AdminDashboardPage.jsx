@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
       const result = await fetchAdminPortfolioData()
       setData(result)
     } catch (err) {
-      setError(err.message || 'Failed to load dashboard data.')
+      setError(err.message || 'ড্যাশবোর্ডের তথ্য লোড করা যায়নি।')
     } finally {
       setLoading(false)
     }
@@ -51,7 +51,7 @@ export default function AdminDashboardPage() {
 
   const handleSignOut = async () => {
     await signOut()
-    showToast('Signed out securely.', 'info')
+    showToast('নিরাপদে লগআউট সম্পন্ন হয়েছে।', 'info')
     navigate('/admin/login', { replace: true })
   }
 
@@ -68,12 +68,14 @@ export default function AdminDashboardPage() {
       {loading ? (
         <div className="card-surface flex items-center justify-center gap-3 rounded-2xl p-12">
           <div className="h-5 w-5 animate-spin rounded-full border-2 border-navy-900 border-t-transparent" />
-          <span className="text-sm font-semibold text-navy-900">Loading portfolio data...</span>
+          <span className="text-sm font-semibold text-navy-900">
+            পোর্টফোলিওর তথ্য লোড হচ্ছে...
+          </span>
         </div>
       ) : error ? (
         <div className="card-surface rounded-2xl p-8 text-center">
           <AlertCircle className="mx-auto h-8 w-8 text-red-600" />
-          <h2 className="mt-3 text-base font-bold text-navy-950">Unable to Load Data</h2>
+          <h2 className="mt-3 text-base font-bold text-navy-950">তথ্য লোড করা যায়নি</h2>
           <p className="mt-1 text-sm text-slate-600">{error}</p>
           <button
             type="button"
@@ -81,7 +83,7 @@ export default function AdminDashboardPage() {
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
           >
             <RefreshCw className="h-4 w-4" />
-            Retry
+            আবার চেষ্টা করুন
           </button>
         </div>
       ) : (

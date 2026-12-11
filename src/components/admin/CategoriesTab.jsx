@@ -31,7 +31,7 @@ export default function CategoriesTab({ categories = [], onChange }) {
     const cleanName = name.trim()
     const cleanSlug = slugify(cleanName)
     if (!cleanName || !cleanSlug) {
-      showToast('Please enter a valid category name.', 'error')
+      showToast('সঠিক ক্যাটাগরির নাম লিখুন।', 'error')
       return
     }
 
@@ -47,15 +47,15 @@ export default function CategoriesTab({ categories = [], onChange }) {
       if (editingId) {
         const updated = await updateCategory(editingId, payload)
         onChange(categories.map((c) => (c.id === updated.id ? updated : c)))
-        showToast('Category updated!', 'success')
+        showToast('ক্যাটাগরি আপডেট হয়েছে!', 'success')
       } else {
         const created = await createCategory(payload)
         onChange([...categories, created])
-        showToast('Category created!', 'success')
+        showToast('নতুন ক্যাটাগরি তৈরি হয়েছে!', 'success')
       }
       reset()
     } catch (err) {
-      showToast(err.message || 'Could not save category.', 'error')
+      showToast(err.message || 'ক্যাটাগরি সেভ করা যায়নি।', 'error')
     } finally {
       setSaving(false)
     }
@@ -66,9 +66,9 @@ export default function CategoriesTab({ categories = [], onChange }) {
       await deleteCategory(id)
       onChange(categories.filter((c) => c.id !== id))
       if (editingId === id) reset()
-      showToast('Category deleted. Associated images remain uncategorized.', 'info')
+      showToast('ক্যাটাগরি মুছে ফেলা হয়েছে।', 'info')
     } catch (err) {
-      showToast(err.message || 'Could not delete category.', 'error')
+      showToast(err.message || 'ক্যাটাগরি মুছে ফেলা যায়নি।', 'error')
     }
   }
 
@@ -78,7 +78,7 @@ export default function CategoriesTab({ categories = [], onChange }) {
         <form onSubmit={handleSubmit} className="card-surface space-y-4 rounded-2xl p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-navy-950">
-              {editingId ? 'Edit Category' : 'Add Category'}
+              {editingId ? 'ক্যাটাগরি এডিট' : 'নতুন ক্যাটাগরি যোগ করুন 📁'}
             </h2>
             {editingId && (
               <button
@@ -86,42 +86,36 @@ export default function CategoriesTab({ categories = [], onChange }) {
                 onClick={reset}
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-slate-100"
               >
-                <X className="h-3.5 w-3.5" /> Cancel
+                <X className="h-3.5 w-3.5" /> বাতিল
               </button>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Category Name *
-            </label>
+            <label className="block text-xs font-bold text-navy-900">ক্যাটাগরির নাম *</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. School Adventures"
+              placeholder="যেমন: স্কুলের গল্প"
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Description
-            </label>
+            <label className="block text-xs font-bold text-navy-900">বিবরণ</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Short note about this category"
+              placeholder="ক্যাটাগরি সম্পর্কে ছোট বিবরণ"
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900">
-              Sort Order
-            </label>
+            <label className="block text-xs font-bold text-navy-900">ক্রম (Sort Order)</label>
             <input
               type="number"
               value={sortOrder}
@@ -136,7 +130,7 @@ export default function CategoriesTab({ categories = [], onChange }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:opacity-60"
           >
             <FolderPlus className="h-4 w-4" />
-            {saving ? 'Saving...' : editingId ? 'Update Category' : 'Add Category'}
+            {saving ? 'সেভ হচ্ছে...' : editingId ? 'ক্যাটাগরি আপডেট করুন' : 'ক্যাটাগরি যোগ করুন'}
           </button>
         </form>
       </div>
@@ -144,11 +138,13 @@ export default function CategoriesTab({ categories = [], onChange }) {
       <div className="lg:col-span-7">
         <div className="card-surface rounded-2xl p-6">
           <h2 className="border-b border-slate-200 pb-4 text-base font-bold text-navy-950">
-            Gallery Categories ({categories.length})
+            গ্যালারি ক্যাটাগরি ({categories.length})
           </h2>
 
           {categories.length === 0 ? (
-            <p className="py-8 text-center text-sm text-slate-500">No categories created yet.</p>
+            <p className="py-8 text-center text-sm text-slate-500">
+              এখনো কোনো ক্যাটাগরি তৈরি হয়নি।
+            </p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {categories.map((cat) => (
@@ -159,7 +155,7 @@ export default function CategoriesTab({ categories = [], onChange }) {
                   <div>
                     <p className="font-bold text-navy-950">{cat.name}</p>
                     <p className="text-xs text-slate-500">
-                      slug: {cat.slug} &bull; order: {cat.sort_order}
+                      slug: {cat.slug} &bull; ক্রম: {cat.sort_order}
                     </p>
                     {cat.description && (
                       <p className="mt-1 text-xs text-slate-600">{cat.description}</p>
@@ -171,14 +167,14 @@ export default function CategoriesTab({ categories = [], onChange }) {
                       onClick={() => startEdit(cat)}
                       className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-sky-soft"
                     >
-                      <Pencil className="h-3.5 w-3.5" /> Edit
+                      <Pencil className="h-3.5 w-3.5" /> এডিট
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(cat.id)}
                       className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
                     >
-                      <Trash2 className="h-3.5 w-3.5" /> Delete
+                      <Trash2 className="h-3.5 w-3.5" /> ডিলিট
                     </button>
                   </div>
                 </li>

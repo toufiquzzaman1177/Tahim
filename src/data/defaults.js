@@ -1,19 +1,19 @@
-// Authentic baseline content matching Tahim's exact personal information.
-// Note: No fake achievements or invented qualifications are included.
+// তাহিমের আসল তথ্যের ওপর ভিত্তি করে নির্ভুল ডিফল্ট কনটেন্ট।
+// কোনো ভুয়া অর্জন বা কাল্পনিক যোগ্যতা যোগ করা হয়নি।
 
 export const DEFAULT_PROFILE = {
   id: 'default-profile',
-  name: 'Tahim',
-  class_name: '3',
-  school: 'Pabna Zila School',
-  location: 'Bansherada, Ishwardi, Pabna',
-  tagline: 'Class 3 Student. Future CEO. Currently Busy Avoiding Homework.',
+  name: 'তাহিম',
+  class_name: '৩য় শ্রেণি',
+  school: 'পাবনা জিলা স্কুল',
+  location: 'বাঁশেরআড়া, ঈশ্বরদী, পাবনা',
+  tagline: '৩য় শ্রেণির ছাত্র। ভবিষ্যতের সিইও। আপাতত হোমওয়ার্ক এড়িয়ে চলতে ব্যস্ত! 😅',
   hero_intro:
-    'Welcome to my official corner of the internet. Between surviving school mornings, negotiating extra playtime, and inventing grand plans, I still find time to run this website.',
+    'আমার নিজের ইন্টারনেট দুনিয়ায় স্বাগতম! সকালবেলা ঘুম থেকে উঠে স্কুলে দৌড়ানো, টিফিনের সেরা পরিকল্পনা করা আর বড় বড় স্বপ্নের মাঝেও আমি এই ওয়েবসাইটটা চালাচ্ছি।',
   about_description:
-    "I'm a student with big dreams, a curious mind, and a special talent for turning small problems into big adventures.",
+    'আমি বড় স্বপ্ন দেখা একজন ছাত্র, মাথায় সবসময় কৌতূহল, আর ছোটখাটো সমস্যাকে বড় অ্যাডভেঞ্চারে বানিয়ে ফেলার বিশেষ প্রতিভা আছে!',
   closing_message:
-    'Thanks for visiting my portfolio! Send a note anytime — I reply right after finishing my snacks and pretending to finish my homework.',
+    'আমার ওয়েবসাইটে আসার জন্য অনেক ধন্যবাদ! যেকোনো সময় একটা মেসেজ পাঠাও — নাস্তা শেষ করে আর হোমওয়ার্ক করার ভান করেই উত্তর দেব। 😄',
   avatar_url: null,
   avatar_path: null,
 }
@@ -21,35 +21,35 @@ export const DEFAULT_PROFILE = {
 export const DEFAULT_FUN_CONTENTS = [
   {
     id: 'fun-1',
-    label: 'Biggest Achievement',
-    content: 'My biggest achievement: Surviving homework!',
+    label: 'সবচেয়ে বড় অর্জন 🏆',
+    content: 'আমার সবচেয়ে বড় অর্জন: হোমওয়ার্কের হাত থেকে বেঁচে থাকা!',
     is_published: true,
     sort_order: 1,
   },
   {
     id: 'fun-2',
-    label: 'Current Position',
-    content: 'Current position: CEO of My Own Imagination.',
+    label: 'বর্তমান পদবি 💼',
+    content: 'বর্তমান পদবি: নিজের কল্পনার দুনিয়ার সিইও।',
     is_published: true,
     sort_order: 2,
   },
   {
     id: 'fun-3',
-    label: 'Future Plan',
-    content: 'Future plan: Become successful before my homework finishes.',
+    label: 'ভবিষ্যৎ পরিকল্পনা 🚀',
+    content: 'ভবিষ্যৎ পরিকল্পনা: হোমওয়ার্ক শেষ হওয়ার আগেই সফল হয়ে যাওয়া।',
     is_published: true,
     sort_order: 3,
   },
   {
     id: 'fun-4',
-    label: 'Daily Strategy',
-    content: 'Special skill: Looking deeply thoughtful while actually thinking about snacks.',
+    label: 'দৈনন্দিন কৌশল 🍪',
+    content: 'বিশেষ দক্ষতা: বইয়ের দিকে গভীর মনোযোগের ভান করে আসলে বিস্কুটের কথা ভাবা।',
     is_published: true,
     sort_order: 4,
   },
 ]
 
-// Intentionally empty: never invent fake achievements or certificates.
+// ইচ্ছাকৃতভাবে খালি রাখা হয়েছে: কখনোই ভুয়া পুরস্কার বা সার্টিফিকেট বানানো হবে না।
 export const DEFAULT_ACHIEVEMENTS = []
 
 export const DEFAULT_CATEGORIES = []

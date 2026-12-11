@@ -60,22 +60,20 @@ export function AuthProvider({ children }) {
 
   const signIn = async (email, password) => {
     if (!supabase) {
-      throw new Error('Supabase is not configured. Check your environment variables.')
+      throw new Error('Supabase সেটআপ করা নেই। এনভায়রনমেন্ট ভেরিয়েবল চেক করুন।')
     }
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
     })
     if (error) {
-      throw new Error(error.message || 'Invalid login credentials.')
+      throw new Error(error.message || 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।')
     }
 
     const adminRow = await verifyAdminRecord(data.user?.id)
     if (!adminRow) {
       await supabase.auth.signOut()
-      throw new Error(
-        'Access denied. This account is not registered as an authorized portfolio admin.'
-      )
+      throw new Error('প্রবেশের অনুমতি নেই। এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে নিবন্ধিত নয়।')
     }
 
     setSession(data.session)

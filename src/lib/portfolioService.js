@@ -12,7 +12,7 @@ import { isSupabaseConfigured, supabase } from './supabaseClient'
 function requireSupabase() {
   if (!supabase) {
     throw new Error(
-      'Supabase is not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
+      'Supabase সেটআপ করা নেই। VITE_SUPABASE_URL এবং VITE_SUPABASE_ANON_KEY যোগ করুন।'
     )
   }
   return supabase
@@ -92,7 +92,7 @@ export async function submitContactMessage(payload) {
   const client = requireSupabase()
   const { error } = await client.from('contact_messages').insert([payload])
   if (error) {
-    throw new Error(error.message || 'Could not send message. Please try again.')
+    throw new Error(error.message || 'বার্তা পাঠানো যায়নি। দয়া করে আবার চেষ্টা করুন।')
   }
 }
 

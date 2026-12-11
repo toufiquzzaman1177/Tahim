@@ -5,34 +5,34 @@ export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024 // 5 MB
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 /**
- * Validates an image file before preview or upload to Supabase Storage.
+ * প্রিভিউ বা আপলোডের আগে ছবির ফরম্যাট ও সাইজ যাচাই করে।
  */
 export function validateImageFile(file) {
   if (!file) {
-    return { valid: false, error: 'Please select an image file.' }
+    return { valid: false, error: 'দয়া করে একটি ছবি নির্বাচন করুন।' }
   }
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
     return {
       valid: false,
-      error: 'Unsupported format. Please choose a JPG, PNG, or WebP image.',
+      error: 'এই ফরম্যাট চলবে না। শুধু JPG, PNG অথবা WebP ছবি আপলোড করুন।',
     }
   }
   if (file.size > MAX_IMAGE_SIZE_BYTES) {
     const sizeMb = (file.size / (1024 * 1024)).toFixed(2)
     return {
       valid: false,
-      error: `Image is ${sizeMb} MB. Maximum allowed size is 5 MB.`,
+      error: `ছবিটির সাইজ ${sizeMb} MB। সর্বোচ্চ ৫ MB পর্যন্ত আপলোড করা যাবে।`,
     }
   }
   return { valid: true, error: null }
 }
 
 /**
- * Uploads an image to Supabase Storage and returns its public URL and storage path.
+ * Supabase Storage-এ ছবি আপলোড করে public URL ও storage path ফেরত দেয়।
  */
 export async function uploadPortfolioImage(file, folder = 'gallery') {
   if (!supabase) {
-    throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.')
+    throw new Error('Supabase সেটআপ করা নেই। VITE_SUPABASE_URL এবং VITE_SUPABASE_ANON_KEY যোগ করুন।')
   }
 
   const validation = validateImageFile(file)
@@ -57,7 +57,7 @@ export async function uploadPortfolioImage(file, folder = 'gallery') {
     })
 
   if (uploadError) {
-    throw new Error(uploadError.message || 'Failed to upload image to storage.')
+    throw new Error(uploadError.message || 'স্টোরেজে ছবি আপলোড করা যায়নি।')
   }
 
   const { data: publicUrlData } = supabase.storage
@@ -65,7 +65,7 @@ export async function uploadPortfolioImage(file, folder = 'gallery') {
     .getPublicUrl(storagePath)
 
   if (!publicUrlData?.publicUrl) {
-    throw new Error('Image uploaded, but could not generate a public URL.')
+    throw new Error('ছবি আপলোড হয়েছে, কিন্তু public URL তৈরি করা যায়নি।')
   }
 
   return {
@@ -75,12 +75,12 @@ export async function uploadPortfolioImage(file, folder = 'gallery') {
 }
 
 /**
- * Removes an image file from Supabase Storage by its relative storage path.
+ * Supabase Storage থেকে ছবি মুছে ফেলে।
  */
 export async function deletePortfolioStorageFile(storagePath) {
   if (!supabase || !storagePath) return
   const { error } = await supabase.storage.from(STORAGE_BUCKET).remove([storagePath])
   if (error) {
-    throw new Error(error.message || 'Failed to delete file from storage.')
+    throw new Error(error.message || 'স্টোরেজ থেকে ফাইল মুছে ফেলা যায়নি।')
   }
 }

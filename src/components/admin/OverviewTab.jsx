@@ -5,46 +5,46 @@ export default function OverviewTab({ data, onNavigate }) {
 
   const stats = [
     {
-      label: 'Gallery Images',
+      label: 'গ্যালারি ছবি',
       value: data.images?.length || 0,
       icon: ImageIcon,
       tab: 'gallery',
-      hint: `${(data.images || []).filter((i) => i.is_published).length} published`,
+      hint: `${(data.images || []).filter((i) => i.is_published).length}টি প্রকাশিত`,
     },
     {
-      label: 'Categories',
+      label: 'ক্যাটাগরি',
       value: data.categories?.length || 0,
       icon: FolderKanban,
       tab: 'categories',
-      hint: 'Gallery organization',
+      hint: 'গ্যালারি সাজানো',
     },
     {
-      label: 'Achievements',
+      label: 'অর্জন',
       value: data.achievements?.length || 0,
       icon: Award,
       tab: 'achievements',
-      hint: 'Real milestones only',
+      hint: 'শুধু আসল মাইলফলক',
     },
     {
-      label: 'Fun Notes',
+      label: 'মজার কর্নার',
       value: data.funContents?.length || 0,
       icon: Smile,
       tab: 'fun',
-      hint: 'Fun Corner items',
+      hint: 'মজার উক্তি ও নোট',
     },
     {
-      label: 'Social Links',
+      label: 'সোশ্যাল লিংক',
       value: data.socialLinks?.length || 0,
       icon: Share2,
       tab: 'social',
-      hint: 'Public profile links',
+      hint: 'পাবলিক প্রোফাইল লিংক',
     },
     {
-      label: 'Messages',
+      label: 'মেসেজ',
       value: data.messages?.length || 0,
       icon: Mail,
       tab: 'messages',
-      hint: `${unreadMessages} unread`,
+      hint: `${unreadMessages}টি পড়া হয়নি`,
     },
   ]
 
@@ -55,14 +55,14 @@ export default function OverviewTab({ data, onNavigate }) {
       <div className="card-surface flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
         <div>
           <span className="inline-flex items-center rounded-full border border-sky-border bg-sky-soft px-3 py-1 text-xs font-semibold text-navy-800">
-            Admin Overview
+            অ্যাডমিন ওভারভিউ
           </span>
           <h2 className="mt-2 text-2xl font-extrabold text-navy-950">
-            Welcome back to Tahim&apos;s Portfolio HQ
+            তাহিমের পোর্টফোলিও কন্ট্রোল রুমে স্বাগতম 🚀
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            Manage profile details, photos, categories, achievements, fun notes, social links, and
-            visitor messages from one place.
+            এখান থেকেই প্রোফাইলের তথ্য, ছবি, ক্যাটাগরি, অর্জন, মজার কর্নার, সোশ্যাল লিংক এবং
+            ভিজিটরদের মেসেজ সহজেই ম্যানেজ করতে পারবেন।
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function OverviewTab({ data, onNavigate }) {
           className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
         >
           <UserCheck className="h-4 w-4" />
-          Edit Profile &amp; Photo
+          প্রোফাইল ও ছবি এডিট
         </button>
       </div>
 
@@ -87,9 +87,7 @@ export default function OverviewTab({ data, onNavigate }) {
               className="card-surface card-surface-hover flex items-center justify-between rounded-2xl p-5 text-left"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
-                  {stat.label}
-                </p>
+                <p className="text-xs font-semibold text-slate-500">{stat.label}</p>
                 <p className="mt-1 text-3xl font-extrabold text-navy-950">{stat.value}</p>
                 <p className="mt-1 text-xs text-slate-500">{stat.hint}</p>
               </div>
@@ -104,20 +102,20 @@ export default function OverviewTab({ data, onNavigate }) {
       <div className="card-surface rounded-2xl p-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div>
-            <h3 className="text-base font-bold text-navy-950">Recent Contact Messages</h3>
-            <p className="text-xs text-slate-500">Latest notes submitted from the public page</p>
+            <h3 className="text-base font-bold text-navy-950">সাম্প্রতিক মেসেজ ✉️</h3>
+            <p className="text-xs text-slate-500">যোগাযোগ ফর্ম থেকে আসা সর্বশেষ বার্তা</p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('messages')}
             className="text-xs font-semibold text-navy-800 hover:underline"
           >
-            View All
+            সব দেখুন
           </button>
         </div>
 
         {recentMessages.length === 0 ? (
-          <p className="py-6 text-sm text-slate-500">No messages received yet.</p>
+          <p className="py-6 text-sm text-slate-500">এখনো কোনো মেসেজ আসেনি।</p>
         ) : (
           <div className="divide-y divide-slate-100">
             {recentMessages.map((msg) => (
@@ -130,7 +128,7 @@ export default function OverviewTab({ data, onNavigate }) {
                     <span className="font-semibold text-navy-950">{msg.sender_name}</span>
                     {!msg.is_read && (
                       <span className="rounded-full bg-sky-tint px-2 py-0.5 text-[11px] font-bold text-navy-900">
-                        New
+                        নতুন
                       </span>
                     )}
                   </div>
@@ -140,7 +138,7 @@ export default function OverviewTab({ data, onNavigate }) {
                   </p>
                 </div>
                 <span className="shrink-0 text-xs text-slate-400">
-                  {new Date(msg.created_at).toLocaleDateString()}
+                  {new Date(msg.created_at).toLocaleDateString('bn-BD')}
                 </span>
               </div>
             ))}

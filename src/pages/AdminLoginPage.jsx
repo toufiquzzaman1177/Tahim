@@ -23,15 +23,15 @@ export default function AdminLoginPage() {
     setError('')
 
     if (!isSupabaseConfigured) {
-      setError('Supabase environment variables are not configured yet.')
+      setError('Supabase এনভায়রনমেন্ট ভেরিয়েবল এখনো সেট করা হয়নি।')
       return
     }
     if (!isValidEmail(email)) {
-      setError('Please enter a valid admin email address.')
+      setError('সঠিক অ্যাডমিন ইমেইল ঠিকানা লিখুন।')
       return
     }
     if (!password || password.length < 6) {
-      setError('Please enter your password.')
+      setError('দয়া করে আপনার পাসওয়ার্ড লিখুন।')
       return
     }
 
@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
       await signIn(email, password)
       navigate('/admin/dashboard', { replace: true })
     } catch (err) {
-      setError(err.message || 'Sign in failed. Please verify your credentials.')
+      setError(err.message || 'লগইন সফল হয়নি। ইমেইল ও পাসওয়ার্ড যাচাই করুন।')
     } finally {
       setSubmitting(false)
     }
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
           className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 transition-colors hover:text-navy-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Tahim&apos;s Portfolio
+          তাহিমের পোর্টফোলিওতে ফিরে যান
         </Link>
 
         <div className="card-surface rounded-2xl p-6 sm:p-8">
@@ -63,10 +63,8 @@ export default function AdminLoginPage() {
               <Lock className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-navy-950">Admin Portal</h1>
-              <p className="text-xs text-slate-500">
-                Authorized portfolio management only
-              </p>
+              <h1 className="text-xl font-extrabold text-navy-950">অ্যাডমিন পোর্টাল 🔐</h1>
+              <p className="text-xs text-slate-500">শুধুমাত্র অনুমোদিত অ্যাডমিনের প্রবেশের জন্য</p>
             </div>
           </div>
 
@@ -74,9 +72,8 @@ export default function AdminLoginPage() {
             <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <p>
-                Supabase is not connected yet. Add <code>VITE_SUPABASE_URL</code> and{' '}
-                <code>VITE_SUPABASE_ANON_KEY</code> to your <code>.env</code> file to enable admin
-                authentication.
+                Supabase এখনো কানেক্ট করা হয়নি। অ্যাডমিন লগইন চালু করতে <code>.env</code> ফাইলে{' '}
+                <code>VITE_SUPABASE_URL</code> এবং <code>VITE_SUPABASE_ANON_KEY</code> যোগ করুন।
               </p>
             </div>
           )}
@@ -95,9 +92,9 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-email"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900"
+                className="block text-xs font-bold text-navy-900"
               >
-                Admin Email
+                অ্যাডমিন ইমেইল
               </label>
               <input
                 id="admin-email"
@@ -114,9 +111,9 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy-900"
+                className="block text-xs font-bold text-navy-900"
               >
-                Password
+                পাসওয়ার্ড
               </label>
               <input
                 id="admin-password"
@@ -124,7 +121,7 @@ export default function AdminLoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
+                placeholder="পাসওয়ার্ড লিখুন"
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-sky-tint"
                 required
               />
@@ -136,13 +133,13 @@ export default function AdminLoginPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <LogIn className="h-4 w-4" />
-              {submitting ? 'Signing In...' : 'Sign In to Dashboard'}
+              {submitting ? 'লগইন হচ্ছে...' : 'ড্যাশবোর্ডে প্রবেশ করুন'}
             </button>
           </form>
 
           <div className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
             <ShieldCheck className="h-4 w-4 shrink-0 text-navy-700" />
-            <span>Public registration is disabled. Admin accounts are provisioned in Supabase.</span>
+            <span>নিরাপত্তার জন্য নতুন অ্যাকাউন্ট রেজিস্ট্রেশন বন্ধ রাখা হয়েছে।</span>
           </div>
         </div>
       </div>

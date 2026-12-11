@@ -1,10 +1,10 @@
 -- ============================================================================
--- Tahim Personal Portfolio - Initial Seed Data
--- Run AFTER schema.sql in Supabase SQL Editor.
--- Note: Achievements table is intentionally left empty (no fake achievements).
+-- তাহিম পোর্টফোলিও - প্রাথমিক বাংলা ডেটা (Seed Data)
+-- schema.sql চালানোর পর Supabase SQL Editor-এ এটি চালান।
+-- নোট: achievements টেবিল ইচ্ছাকৃতভাবে ফাঁকা রাখা হয়েছে (কোনো ভুয়া অর্জন নেই)।
 -- ============================================================================
 
--- 1. Seed Profile (only if empty)
+-- ১. প্রোফাইল ডেটা (টেবিল ফাঁকা থাকলে যোগ হবে)
 INSERT INTO public.profile (
   name,
   class_name,
@@ -16,33 +16,33 @@ INSERT INTO public.profile (
   closing_message
 )
 SELECT
-  'Tahim',
-  '3',
-  'Pabna Zila School',
-  'Bansherada, Ishwardi, Pabna',
-  'Class 3 Student. Future CEO. Currently Busy Avoiding Homework.',
-  'Welcome to my official corner of the internet. Between surviving school mornings, negotiating extra playtime, and inventing grand plans, I still find time to run this website.',
-  'I''m a student with big dreams, a curious mind, and a special talent for turning small problems into big adventures.',
-  'Thanks for visiting my portfolio! Send a note anytime — I reply right after finishing my snacks and pretending to finish my homework.'
+  'তাহিম',
+  '৩য় শ্রেণি',
+  'পাবনা জিলা স্কুল',
+  'বাঁশেরআড়া, ঈশ্বরদী, পাবনা',
+  '৩য় শ্রেণির ছাত্র। ভবিষ্যতের সিইও। আপাতত হোমওয়ার্ক এড়িয়ে চলতে ব্যস্ত! 😅',
+  'আমার নিজের ইন্টারনেট দুনিয়ায় স্বাগতম! সকালবেলা ঘুম থেকে উঠে স্কুলে দৌড়ানো, টিফিনের সেরা পরিকল্পনা করা আর বড় বড় স্বপ্নের মাঝেও আমি এই ওয়েবসাইটটা চালাচ্ছি।',
+  'আমি বড় স্বপ্ন দেখা একজন ছাত্র, মাথায় সবসময় কৌতূহল, আর ছোটখাটো সমস্যাকে বড় অ্যাডভেঞ্চারে বানিয়ে ফেলার বিশেষ প্রতিভা আছে!',
+  'আমার ওয়েবসাইটে আসার জন্য অনেক ধন্যবাদ! যেকোনো সময় একটা মেসেজ পাঠাও — নাস্তা শেষ করে আর হোমওয়ার্ক করার ভান করেই উত্তর দেব। 😄'
 WHERE NOT EXISTS (SELECT 1 FROM public.profile);
 
--- 2. Seed Gallery Categories
+-- ২. গ্যালারি ক্যাটাগরি
 INSERT INTO public.categories (name, slug, description, sort_order)
 VALUES
-  ('School Adventures', 'school-adventures', 'Moments from school days, tiffin breaks, and big classroom ideas.', 1),
-  ('Creative Corner', 'creative-corner', 'Drawings, doodles, and things made instead of doing homework.', 2),
-  ('Everyday Moments', 'everyday-moments', 'Life around Bansherada, Ishwardi, and weekend adventures.', 3)
+  ('স্কুলের গল্প', 'school-adventures', 'স্কুল, টিফিন ব্রেক আর ক্লাসরুমের মজার সব মুহূর্ত।', 1),
+  ('ক্রিয়েটিভ কর্নার', 'creative-corner', 'হোমওয়ার্ক বাদ দিয়ে বানানো আঁকাআঁকি আর নানা কাণ্ডকীর্তি।', 2),
+  ('প্রতিদিনের মুহূর্ত', 'everyday-moments', 'বাঁশেরআড়া, ঈশ্বরদী ও ছুটির দিনের মজার ছবি।', 3)
 ON CONFLICT (slug) DO NOTHING;
 
--- 3. Seed Fun Corner Items (only if empty)
+-- ৩. মজার কর্নার (Fun Corner)
 INSERT INTO public.fun_contents (label, content, is_published, sort_order)
 SELECT v.label, v.content, TRUE, v.sort_order
 FROM (
   VALUES
-    ('Biggest Achievement', 'My biggest achievement: Surviving homework!', 1),
-    ('Current Position', 'Current position: CEO of My Own Imagination.', 2),
-    ('Future Plan', 'Future plan: Become successful before my homework finishes.', 3),
-    ('Daily Strategy', 'Special skill: Looking deeply thoughtful while actually thinking about snacks.', 4)
+    ('সবচেয়ে বড় অর্জন 🏆', 'আমার সবচেয়ে বড় অর্জন: হোমওয়ার্কের হাত থেকে বেঁচে থাকা!', 1),
+    ('বর্তমান পদবি 💼', 'বর্তমান পদবি: নিজের কল্পনার দুনিয়ার সিইও।', 2),
+    ('ভবিষ্যৎ পরিকল্পনা 🚀', 'ভবিষ্যৎ পরিকল্পনা: হোমওয়ার্ক শেষ হওয়ার আগেই সফল হয়ে যাওয়া।', 3),
+    ('দৈনন্দিন কৌশল 🍪', 'বিশেষ দক্ষতা: বইয়ের দিকে গভীর মনোযোগের ভান করে আসলে বিস্কুটের কথা ভাবা।', 4)
 ) AS v(label, content, sort_order)
 WHERE NOT EXISTS (SELECT 1 FROM public.fun_contents);
 
