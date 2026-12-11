@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AlarmClock,
   ArrowRight,
@@ -12,6 +12,12 @@ import {
   Sparkles,
 } from 'lucide-react'
 import Avatar from '../common/Avatar'
+
+const HERO_NOTICES = [
+  '⚠️ গোপন তথ্য: আম্মু ডাকলেই দৌড়ে বই খুলে বসি, আর আম্মু চলে গেলেই আবার খেলা শুরু! 🤫📚',
+  '🎒 বিশেষ আপডেট: হোমওয়ার্কের খাতাটা এখনো ব্যাগের ভেতর শান্তিতে ঘুমাচ্ছে! 😴',
+  '🍪 জরুরি মিটিং: ১ম পিরিয়ড থেকেই টিফিন ব্রেকের জন্য মন পড়ে থাকে! 🔔',
+]
 
 const STATUS_TICKER = [
   '📚 হোমওয়ার্ক: পরের সপ্তাহের জন্য মুলতুবি',
@@ -30,6 +36,14 @@ const QUICK_REALITY = [
 
 export default function HeroSection({ profile }) {
   const [funnyMode, setFunnyMode] = useState(false)
+  const [noticeIndex, setNoticeIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNoticeIndex((prev) => (prev + 1) % HERO_NOTICES.length)
+    }, 4500)
+    return () => clearInterval(timer)
+  }, [])
 
   const name = profile?.name || 'তাহিম'
   const className = profile?.class_name || '৩য় শ্রেণি'
@@ -61,10 +75,10 @@ export default function HeroSection({ profile }) {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div
-              className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-sky-border bg-white px-3.5 py-1.5 text-xs font-semibold text-navy-800 shadow-2xs"
+              className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-sky-border bg-gradient-to-r from-white via-sky-soft to-white px-4 py-1.5 text-xs font-semibold text-navy-800 shadow-2xs transition-transform duration-200 hover:scale-[1.02]"
               style={{ animationDelay: '0ms' }}
             >
-              <Sparkles className="h-3.5 w-3.5 text-navy-600" />
+              <Sparkles className="h-3.5 w-3.5 animate-pulse text-navy-600" />
               <span>🎒 ৩য় শ্রেণির ফাঁকিবাজ হেডকোয়ার্টার &bull; {school}</span>
             </div>
 
@@ -73,7 +87,7 @@ export default function HeroSection({ profile }) {
               style={{ animationDelay: '80ms' }}
             >
               হ্যালো, আমি{' '}
-              <span className="relative inline-block text-navy-800">
+              <span className="relative inline-block text-navy-900">
                 {name}
                 <svg
                   className="pointer-events-none absolute -bottom-2 left-0 w-full text-sky-400"
@@ -90,7 +104,7 @@ export default function HeroSection({ profile }) {
                   />
                 </svg>
               </span>
-              ! 👋
+              ! <span className="animate-wave-hand">👋</span>
             </h1>
 
             <p
@@ -107,13 +121,17 @@ export default function HeroSection({ profile }) {
               {heroIntro}
             </p>
 
-            <div
-              className="animate-fade-up mt-6 rounded-2xl border border-sky-border bg-white/90 px-4 py-3.5 text-sm text-navy-900 shadow-2xs"
+            <button
+              type="button"
+              onClick={() => setNoticeIndex((prev) => (prev + 1) % HERO_NOTICES.length)}
+              className="animate-fade-up card-surface-hover mt-6 block w-full rounded-2xl border border-sky-border bg-gradient-to-r from-sky-soft/90 via-white to-indigo-50/70 px-4 py-3.5 text-left text-sm text-navy-950 shadow-2xs"
               style={{ animationDelay: '280ms' }}
+              title="পরের মজার তথ্য দেখতে ক্লিক করুন"
             >
-              <span className="font-bold">⚠️ গোপন তথ্য:</span> আম্মু ডাকলেই দৌড়ে বই খুলে বসি, আর
-              আম্মু চলে গেলেই আবার খেলা ও দুষ্টুমি শুরু! 🤫📚
-            </div>
+              <span key={noticeIndex} className="animate-text-swap block font-medium">
+                {HERO_NOTICES[noticeIndex]}
+              </span>
+            </button>
 
             <div
               className="animate-fade-up mt-7 flex flex-wrap items-center gap-3.5"
@@ -121,17 +139,17 @@ export default function HeroSection({ profile }) {
             >
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800 active:scale-98"
+                className="group inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-md active:scale-97"
               >
-                আমার দুনিয়া দেখো 🚀
-                <ArrowRight className="h-4 w-4" />
+                <span>আমার দুনিয়া দেখো 🚀</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-border hover:bg-sky-soft active:scale-98"
+                className="group inline-flex items-center gap-2 rounded-xl border border-sky-border bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-soft active:scale-97"
               >
-                <MessageCircle className="h-4 w-4 text-navy-700" />
-                কথা বলো 💬
+                <MessageCircle className="card-icon-motion h-4 w-4 text-navy-700" />
+                <span>কথা বলো 💬</span>
               </a>
             </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import InstallAppPrompt from '../components/common/InstallAppPrompt'
+import WelcomeIntro from '../components/common/WelcomeIntro'
 import Footer from '../components/layout/Footer'
 import MobileBottomNav from '../components/layout/MobileBottomNav'
 import Navbar from '../components/layout/Navbar'
@@ -54,6 +55,10 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
+      <WelcomeIntro
+        avatarUrl={data.profile?.avatar_url}
+        name={data.profile?.name}
+      />
       <Navbar
         name={data.profile?.name}
         school={data.profile?.school}
