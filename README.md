@@ -1,6 +1,6 @@
 # Tahim — Personal Portfolio Website
 
-A clean, responsive, humorous personal portfolio website for **Tahim** (Class 3, Pabna Zila School, Bansherada, Ishwardi, Pabna), built with **React**, **Tailwind CSS**, **React Router**, and **Supabase** (Auth, PostgreSQL, Storage), ready for free **Vercel Hobby Plan** deployment.
+A clean, responsive, humorous personal portfolio website for **Tahim** (Class 3, Pabna Zila School, Bansherbada, Ishwardi, Pabna), built with **React**, **Tailwind CSS**, **React Router**, and **Supabase** (Auth, PostgreSQL, Storage), ready for free **Vercel Hobby Plan** deployment.
 
 ---
 

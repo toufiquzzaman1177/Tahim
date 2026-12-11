@@ -34,7 +34,7 @@ export default function AboutSection({ profile }) {
     {
       icon: MapPin,
       label: 'ঠিকানা',
-      value: profile?.location || 'বাঁশেরআড়া, ঈশ্বরদী, পাবনা',
+      value: profile?.location || 'Bansherbada, ঈশ্বরদী, পাবনা',
     },
   ]
 

@@ -16,7 +16,7 @@ export default function Footer({ profile }) {
           </div>
           <p className="mt-2 text-xs text-slate-400">
             {profile?.class_name || '৩য় শ্রেণি'} &bull; {profile?.school || 'পাবনা জিলা স্কুল'} &bull;{' '}
-            {profile?.location || 'বাঁশেরআড়া, ঈশ্বরদী, পাবনা'}
+            {profile?.location || 'Bansherbada, ঈশ্বরদী, পাবনা'}
           </p>
         </div>
 
