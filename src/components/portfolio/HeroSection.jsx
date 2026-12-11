@@ -222,21 +222,21 @@ export default function HeroSection({ profile }) {
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-navy-950 px-4 py-3.5 text-white transition-colors">
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-sky-border bg-gradient-to-r from-sky-tint via-sky-soft to-indigo-50 px-4 py-3.5 text-navy-950 transition-colors">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-sky-200">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-navy-700">
                     {funnyMode && !hasCustomUploadedAvatar ? 'টিফিন ব্রেক আপডেট' : 'বর্তমান দায়িত্ব'}
                   </p>
                   <p
                     key={funnyMode ? 'status-funny' : 'status-boss'}
-                    className="animate-text-swap mt-0.5 text-sm font-bold"
+                    className="animate-text-swap mt-0.5 text-sm font-bold text-navy-950"
                   >
                     {funnyMode && !hasCustomUploadedAvatar
                       ? 'হোমওয়ার্ক না করেই পালাচ্ছি! 😜🏃'
                       : `টিফিন ব্রেকের চিফ অফিসার (${className}) 🍪`}
                   </p>
                 </div>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sky-200">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-border bg-white text-navy-800 shadow-2xs">
                   <Briefcase className="h-5 w-5" />
                 </div>
               </div>

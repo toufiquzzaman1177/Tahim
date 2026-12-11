@@ -43,20 +43,20 @@ export default function AdminLayout({
   }
 
   const navContent = (
-    <div className="flex h-full flex-col justify-between bg-navy-950 p-4 text-slate-200">
+    <div className="flex h-full flex-col justify-between border-r border-sky-border bg-gradient-to-b from-sky-soft via-white to-sky-tint/55 p-4 text-slate-700">
       <div>
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-sky-border/80 pb-4">
           <div className="flex items-center gap-2.5">
             <BrandLogo src="/images/tahim-boss.jpg" alt="তাহিম অ্যাডমিন লোগো" />
             <div>
-              <p className="text-sm font-bold text-white">তাহিম অ্যাডমিন</p>
-              <p className="text-[11px] text-sky-200/80">পোর্টফোলিও ম্যানেজার</p>
+              <p className="text-sm font-bold text-navy-950">তাহিম অ্যাডমিন</p>
+              <p className="text-[11px] font-medium text-navy-700">পোর্টফোলিও ম্যানেজার</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-lg p-1 text-slate-500 hover:bg-sky-tint hover:text-navy-950 lg:hidden"
             aria-label="সাইডবার বন্ধ করুন"
           >
             <X className="h-5 w-5" />
@@ -72,10 +72,10 @@ export default function AdminLayout({
                 key={tab.id}
                 type="button"
                 onClick={() => handleSelect(tab.id)}
-                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-white text-navy-950 shadow-xs'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    ? 'bg-navy-900 text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-sky-tint/75 hover:text-navy-950'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -85,7 +85,7 @@ export default function AdminLayout({
                 {tab.id === 'messages' && unreadCount > 0 && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                      isActive ? 'bg-navy-900 text-white' : 'bg-sky-300 text-navy-950'
+                      isActive ? 'bg-white text-navy-950' : 'bg-navy-900 text-white'
                     }`}
                   >
                     {unreadCount}
@@ -97,20 +97,20 @@ export default function AdminLayout({
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-white/10 pt-4">
-        <div className="rounded-xl bg-white/5 px-3.5 py-2.5">
-          <p className="text-[11px] text-sky-200/75">লগইন করা আছেন</p>
-          <p className="truncate text-xs font-semibold text-white">
+      <div className="space-y-2 border-t border-sky-border/80 pt-4">
+        <div className="rounded-xl border border-sky-border bg-white/85 px-3.5 py-2.5">
+          <p className="text-[11px] font-medium text-navy-700">লগইন করা আছেন</p>
+          <p className="truncate text-xs font-bold text-navy-950">
             {adminUser?.full_name || adminUser?.email || 'অ্যাডমিন'}
           </p>
           {adminUser?.email && (
-            <p className="truncate text-[11px] text-slate-400">{adminUser.email}</p>
+            <p className="truncate text-[11px] text-slate-500">{adminUser.email}</p>
           )}
         </div>
 
         <Link
           to="/"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-sky-border bg-white px-3.5 py-2 text-xs font-semibold text-navy-900 transition-colors hover:bg-sky-soft"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           পাবলিক সাইট দেখুন
@@ -119,7 +119,7 @@ export default function AdminLayout({
         <button
           type="button"
           onClick={onSignOut}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500/15 px-3.5 py-2 text-xs font-semibold text-red-200 transition-colors hover:bg-red-500/25 hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100"
         >
           <LogOut className="h-3.5 w-3.5" />
           লগআউট

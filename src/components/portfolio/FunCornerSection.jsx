@@ -109,17 +109,17 @@ export default function FunCornerSection({ funContents = [] }) {
             </div>
           ) : (
             <div className="mt-10 space-y-8">
-              <div className="card-surface-hover mx-auto max-w-3xl overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-6 text-white shadow-lg sm:p-8">
+              <div className="card-surface card-surface-hover mx-auto max-w-3xl overflow-hidden rounded-2xl border-sky-border bg-gradient-to-br from-sky-100/85 via-white to-indigo-100/75 p-6 text-navy-950 shadow-sm sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold text-sky-200">
-                    <Quote className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-sky-border bg-white px-3.5 py-1 text-xs font-semibold text-navy-800 shadow-2xs">
+                    <Quote className="h-3.5 w-3.5 text-navy-700" />
                     {spotlightItem.label}
                   </span>
                   {funContents.length > 1 && (
                     <button
                       type="button"
                       onClick={handleNextQuote}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:bg-white/20 active:scale-95"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-navy-800 active:scale-95"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       আরেকটা মজার কথা 🎲 ({safeIndex + 1}/{funContents.length})
@@ -129,7 +129,7 @@ export default function FunCornerSection({ funContents = [] }) {
 
                 <p
                   key={spotlightItem.id || safeIndex}
-                  className="animate-text-swap mt-5 font-serif text-xl leading-relaxed text-white sm:text-2xl"
+                  className="animate-text-swap mt-5 font-serif text-xl leading-relaxed text-navy-950 sm:text-2xl"
                 >
                   &ldquo;{spotlightItem.content}&rdquo;
                 </p>
