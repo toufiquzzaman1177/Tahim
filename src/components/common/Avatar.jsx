@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Avatar({ src, alt = 'তাহিম', className = '' }) {
+export default function Avatar({ src, alt = 'তাহিম', className = '', priority = false }) {
   const [failed, setFailed] = useState(false)
 
   if (src && !failed) {
@@ -8,6 +8,8 @@ export default function Avatar({ src, alt = 'তাহিম', className = '' })
       <img
         src={src}
         alt={alt}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
         onError={() => setFailed(true)}
         className={`h-full w-full object-cover object-top transition-all duration-500 ${className}`}
       />

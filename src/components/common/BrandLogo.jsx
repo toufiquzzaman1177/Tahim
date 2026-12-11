@@ -24,6 +24,7 @@ export default function BrandLogo({
       <img
         src={src}
         alt={alt}
+        decoding="async"
         onError={() => setFailed(true)}
         className="h-full w-full object-cover object-top"
       />

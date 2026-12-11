@@ -1,24 +1,41 @@
 import { useEffect, useState } from 'react'
 import { Sparkles } from 'lucide-react'
 
+const INTRO_KEY = 'tahim-intro-seen'
+
 export default function WelcomeIntro({ avatarUrl = '/images/tahim-boss.jpg', name = 'তাহিম' }) {
-  const [phase, setPhase] = useState('visible') // 'visible' -> 'exiting' -> 'done'
+  const [phase, setPhase] = useState(() => {
+    try {
+      return sessionStorage.getItem(INTRO_KEY) === '1' ? 'done' : 'visible'
+    } catch {
+      return 'visible'
+    }
+  })
 
   useEffect(() => {
-    const exitTimer = setTimeout(() => setPhase('exiting'), 1750)
-    const doneTimer = setTimeout(() => setPhase('done'), 2150)
+    if (phase === 'done') return
+
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      // ignore storage errors
+    }
+
+    const exitTimer = setTimeout(() => setPhase('exiting'), 1350)
+    const doneTimer = setTimeout(() => setPhase('done'), 1680)
     return () => {
       clearTimeout(exitTimer)
       clearTimeout(doneTimer)
     }
-  }, [])
+  }, [phase])
 
   if (phase === 'done') return null
 
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-sky-soft via-white to-sky-tint/85 px-6 transition-all duration-400 ease-out ${
+      onClick={() => setPhase('exiting')}
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-sky-soft via-white to-sky-tint/85 px-6 transition-all duration-300 ease-out ${
         phase === 'exiting' ? 'pointer-events-none -translate-y-3 opacity-0' : 'opacity-100'
       }`}
     >
@@ -31,6 +48,7 @@ export default function WelcomeIntro({ avatarUrl = '/images/tahim-boss.jpg', nam
             <img
               src={avatarUrl || '/images/tahim-boss.jpg'}
               alt={name}
+              decoding="async"
               className="h-full w-full rounded-2xl object-cover object-top"
             />
           </div>

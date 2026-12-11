@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tahim-app-v1'
+const CACHE_NAME = 'tahim-app-v2'
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
 
-  // Network-first for HTML page navigations so app updates appear immediately
+  // Network-first for HTML navigations so fresh updates arrive immediately
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -48,7 +48,25 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Stale-while-revalidate for local static assets
+  // Cache-first for hashed Vite /assets/* bundles for instant repeat loads
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            if (response && response.status === 200) {
+              const clone = response.clone()
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone))
+            }
+            return response
+          })
+      )
+    )
+    return
+  }
+
+  // Stale-while-revalidate for images, icons, and manifest
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

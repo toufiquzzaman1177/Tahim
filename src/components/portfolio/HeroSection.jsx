@@ -225,6 +225,7 @@ export default function HeroSection({ profile }) {
                   key={displayAvatar}
                   src={displayAvatar}
                   alt={`${name}-এর ছবি`}
+                  priority
                   className="animate-fade-up"
                 />
 

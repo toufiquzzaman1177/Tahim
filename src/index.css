@@ -254,7 +254,7 @@
 }
 
 .animate-splash-progress {
-  animation: splashProgress 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashProgress 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-splash-pop {

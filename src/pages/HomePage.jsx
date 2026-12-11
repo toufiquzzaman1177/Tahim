@@ -20,6 +20,7 @@ import {
 } from '../data/defaults'
 import { usePwaInstall } from '../hooks/usePwaInstall'
 import { fetchPublicPortfolioData } from '../lib/portfolioService'
+import { isSupabaseConfigured } from '../lib/supabaseClient'
 
 export default function HomePage() {
   const [data, setData] = useState({
@@ -30,10 +31,11 @@ export default function HomePage() {
     funContents: DEFAULT_FUN_CONTENTS,
     socialLinks: DEFAULT_SOCIAL_LINKS,
   })
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(isSupabaseConfigured)
   const pwa = usePwaInstall()
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return
     let active = true
     fetchPublicPortfolioData()
       .then((res) => {

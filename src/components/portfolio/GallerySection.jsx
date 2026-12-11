@@ -131,6 +131,7 @@ export default function GallerySection({ images = [], categories = [], loading =
                         src={item.image_url}
                         alt={item.title}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <span className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-950/75 text-white opacity-0 transition-all duration-200 group-hover:opacity-100">
