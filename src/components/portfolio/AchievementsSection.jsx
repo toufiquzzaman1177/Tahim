@@ -42,9 +42,9 @@ export default function AchievementsSection({ achievements = [], loading = false
             ) : achievements.length === 0 ? (
               <EmptyState
                 icon={Trophy}
-                title="ট্রফি শেলফ এখনো সাজানোর অপেক্ষায়! 🏆"
-                description="এখনো কোনো অর্জন যোগ করা হয়নি — কারণ আমরা ভুয়া কোনো পুরস্কার বানাই না! স্কুল বা সৃজনশীল কাজের আসল অর্জন যুক্ত হলেই এখানে দেখা যাবে।"
-                note="অফিসিয়াল নিয়ম: শূন্য ভাগ ভুয়া ট্রফি 🚫"
+                title="ট্রফি শেলফ এখনো ফাঁকা! 🏆😅"
+                description="ফাঁকিবাজি করার জন্য তো আর কেউ ট্রফি দেয় না! তাই আসল কোনো পুরস্কার না পাওয়া পর্যন্ত শেলফটা ফাঁকাই থাকছে — কোনো ভুয়া ট্রফি বানাবো না!"
+                note="অফিসিয়াল শপথ: শূন্য ভাগ ভুয়া পুরস্কার 🚫"
               />
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -17,10 +17,10 @@ import SectionHeading from '../common/SectionHeading'
 const TRAITS = [
   {
     icon: Lightbulb,
-    emoji: '💡',
-    title: 'বড় স্বপ্ন',
+    emoji: '🤫',
+    title: 'ফাঁকিবাজি মেধা',
     description:
-      'প্রতিটা সকাল শুরু হয় দারুণ সব মাস্টারপ্ল্যান দিয়ে — অবশ্য তার আগে আরেকটা জুতা কোথায় আছে সেটা খুঁজে বের করতে হয়!',
+      'পড়া না পারার ১০১টা নিরীহ মুখভঙ্গি মুখস্থ — এমনভাবে তাকিয়ে থাকি যে স্যারও মাফ করে দেন!',
     cardTheme: 'border-sky-200/90 bg-gradient-to-br from-white via-sky-50/70 to-sky-100/50',
     iconBg: 'bg-sky-100 text-navy-900',
     accentBar: 'bg-sky-400',
@@ -28,9 +28,9 @@ const TRAITS = [
   {
     icon: Compass,
     emoji: '🔍',
-    title: 'কৌতূহলী মন',
+    title: 'ক্লাস কৌতূহল',
     description:
-      'সবসময় "কেন?", "কীভাবে?" আর "টিফিন ব্রেক হতে আর কতক্ষণ বাকি?" — এই প্রশ্নগুলো নিয়ে গভীর গবেষণা করি।',
+      'অঙ্কের চেয়ে জানালার বাইরে কয়টা পাখি উড়ে গেল আর টিফিনের বেল কখন বাজবে, সেটাই বেশি জরুরি!',
     cardTheme: 'border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50/55 to-sky-50/60',
     iconBg: 'bg-indigo-100/80 text-navy-900',
     accentBar: 'bg-indigo-400',
@@ -38,9 +38,9 @@ const TRAITS = [
   {
     icon: Rocket,
     emoji: '🎒',
-    title: 'অ্যাডভেঞ্চার মেকার',
+    title: 'হোমওয়ার্ক ফাঁকি',
     description:
-      'হাতের কাছে ছোট্ট একটা ঘটনা পেলেই সেটাকে বিশাল গল্পের মতো রোমাঞ্চকর অ্যাডভেঞ্চারে বানিয়ে ফেলি!',
+      'ব্যাগ থেকে খাতা বের করতে করতেই ৫ মিনিট সময় নষ্ট করা আমার সবচেয়ে কার্যকর বিশেষ কৌশল!',
     cardTheme: 'border-teal-200/80 bg-gradient-to-br from-white via-teal-50/50 to-sky-50/55',
     iconBg: 'bg-teal-100/80 text-navy-900',
     accentBar: 'bg-teal-400',
@@ -58,25 +58,25 @@ const DAILY_ROUTINE = [
   {
     icon: Sun,
     time: 'সকাল',
-    text: 'জুতা আর মোজা খোঁজা 🔍',
+    text: '"আরও ৫ মিনিট" বলে ৩০ মিনিট ঘুম 😴',
     bg: 'border-amber-200/75 bg-amber-50/60',
   },
   {
     icon: Utensils,
     time: 'দুপুর',
-    text: 'টিফিন বক্স ফিনিশ করা 🍱',
+    text: 'লাস্ট বেঞ্চে বসে টিফিনের গন্ধ খোঁজা 🍱',
     bg: 'border-sky-200/80 bg-sky-50/75',
   },
   {
     icon: Gamepad2,
     time: 'বিকাল',
-    text: '"আর ৫ মিনিট" বলে ২ ঘণ্টা খেলা ⚽',
+    text: 'হোমওয়ার্ক কাল করবো বলে মাঠে দৌড় ⚽',
     bg: 'border-teal-200/75 bg-teal-50/55',
   },
   {
     icon: Moon,
     time: 'রাত',
-    text: 'বইয়ের পাতার ওপর ঘুম 😴',
+    text: 'খাতা সামনে রেখে কলম ঘোরানোর নাটক 🖊️',
     bg: 'border-indigo-200/75 bg-indigo-50/55',
   },
 ]
@@ -105,8 +105,8 @@ export default function AboutSection({ profile }) {
             <div className="lg:col-span-5">
               <SectionHeading
                 eyebrow="আমার কথা 📘"
-                title="পরিচয়পত্র (একদম ১০০% আসল তথ্য!)"
-                subtitle="কোনো বাড়িয়ে বলা কথা নেই — স্কুলের খাতা আর মায়ের সাক্ষী অনুযায়ী যা সত্যি, সেটাই এখানে লেখা!"
+                title="খাঁটি ফাঁকিবাজ ছাত্রের পরিচয়পত্র!"
+                subtitle="১০০% সত্যি তথ্য — আম্মু আর স্কুলের স্যাররা নিজেরাই এটার সাক্ষী! 😄"
               />
 
               <blockquote className="card-surface-hover relative mt-6 overflow-hidden rounded-2xl border border-sky-border bg-gradient-to-br from-sky-soft via-white to-sky-tint/60 p-6">
@@ -182,7 +182,7 @@ export default function AboutSection({ profile }) {
                     </div>
                   </div>
                   <span className="rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-white">
-                    সক্রিয় ছাত্র ✅
+                    প্রফেশনাল ফাঁকিবাজ 😜
                   </span>
                 </div>
 

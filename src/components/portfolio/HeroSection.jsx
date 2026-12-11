@@ -14,18 +14,18 @@ import {
 import Avatar from '../common/Avatar'
 
 const STATUS_TICKER = [
-  '📚 হোমওয়ার্ক স্ট্যাটাস: এখনো লোড হচ্ছে...',
-  '🍪 টিফিন বাজেট: ১০০% অনুমোদিত',
-  '⚽ ৫ মিনিট খেলা মানেই ২ ঘণ্টা',
-  '😴 বই খুললেই ঘুম মোড স্বয়ংক্রিয় চালু',
-  '💼 বর্তমান পদবি: নিজের কল্পনার সিইও',
-  '🏫 স্কুল: পাবনা জিলা স্কুল (৩য় শ্রেণি)',
+  '📚 হোমওয়ার্ক: পরের সপ্তাহের জন্য মুলতুবি',
+  '🤕 স্কুলে না যাওয়ার নতুন নাটক চলছে...',
+  '🔔 ১ম পিরিয়ড থেকেই টিফিনের ঘণ্টার অপেক্ষা',
+  '😴 বই খুললেই হাই তোলা অটোমেটিক চালু',
+  '💼 বর্তমান পদবি: নিজের কল্পনার সিইও (ছুটি বিভাগ)',
+  '🍪 পড়া মুখস্থের চেয়ে বিস্কুটের হিসাব বেশি মনে থাকে',
 ]
 
 const QUICK_REALITY = [
-  { icon: AlarmClock, label: 'সকাল', value: '৫ বার অ্যালার্মের পর ওঠা ⏰' },
-  { icon: Cookie, label: 'টিফিন', value: 'সবচেয়ে গুরুত্বপূর্ণ মিটিং 🍪' },
-  { icon: BookOpen, label: 'হোমওয়ার্ক', value: 'রহস্যজনকভাবে অদৃশ্য 📚' },
+  { icon: AlarmClock, label: 'সকাল', value: 'স্কুলে না যাওয়ার পেট ব্যথার নাটক 🤕' },
+  { icon: Cookie, label: 'টিফিন', value: '১ম পিরিয়ড থেকেই ঘণ্টার অপেক্ষা 🔔' },
+  { icon: BookOpen, label: 'পড়াশোনা', value: 'বই খুললেই ঘুম চলে আসে 😴' },
 ]
 
 export default function HeroSection({ profile }) {
@@ -65,7 +65,7 @@ export default function HeroSection({ profile }) {
               style={{ animationDelay: '0ms' }}
             >
               <Sparkles className="h-3.5 w-3.5 text-navy-600" />
-              <span>🎒 তাহিমের অফিসিয়াল দুনিয়া &bull; {className} হেডকোয়ার্টার</span>
+              <span>🎒 ৩য় শ্রেণির ফাঁকিবাজ হেডকোয়ার্টার &bull; {school}</span>
             </div>
 
             <h1
@@ -111,8 +111,8 @@ export default function HeroSection({ profile }) {
               className="animate-fade-up mt-6 rounded-2xl border border-sky-border bg-white/90 px-4 py-3.5 text-sm text-navy-900 shadow-2xs"
               style={{ animationDelay: '280ms' }}
             >
-              <span className="font-bold">⚠️ জরুরি ঘোষণা:</span> এই ওয়েবসাইট বানানোর সময় কোনো
-              হোমওয়ার্কের ক্ষতি করা হয়নি — কারণ খাতাটা এখনো ব্যাগের ভেতরেই শান্তিতে ঘুমাচ্ছে! 📚😴
+              <span className="font-bold">⚠️ গোপন তথ্য:</span> আম্মু ডাকলেই দৌড়ে বই খুলে বসি, আর
+              আম্মু চলে গেলেই আবার খেলা ও দুষ্টুমি শুরু! 🤫📚
             </div>
 
             <div
@@ -216,8 +216,8 @@ export default function HeroSection({ profile }) {
                     className="animate-text-swap absolute right-3 bottom-3 left-3 rounded-xl border border-white/60 bg-white/92 px-3.5 py-2 text-xs font-semibold text-navy-950 shadow-sm backdrop-blur-xs"
                   >
                     {funnyMode
-                      ? '💬 "স্যার যখন বলে — আজকে কোনো হোমওয়ার্ক নেই!"'
-                      : '💬 "খুব সিরিয়াসলি ভাবছি — টিফিনে আজকে কী খাবো!"'}
+                      ? '💬 "টিচার যখন বলে — আজকে পড়া নিব না, ছুটি! 😜"'
+                      : '💬 "আম্মু যখন জিজ্ঞেস করে — আজকের হোমওয়ার্ক হয়েছে?"'}
                   </div>
                 )}
               </div>

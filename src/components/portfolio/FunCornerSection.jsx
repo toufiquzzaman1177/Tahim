@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import {
+  AlertTriangle,
   BatteryCharging,
   BookOpen,
   Brain,
   Gamepad2,
   Quote,
   RefreshCw,
+  ShieldCheck,
   Smile,
   Sparkles,
   Wand2,
@@ -15,19 +17,19 @@ import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
 
 const QUICK_MOODS = [
-  '🤔 "হোমওয়ার্ক কি নিজে নিজে শেষ হয়ে যাওয়ার কোনো আপডেট আসছে?"',
-  '🥪 "টিফিনে আজ কী আছে, সেটাই আজকের সবচেয়ে বড় গবেষণা!"',
-  '⚽ "৫ মিনিট খেলা মানে আসলে কমপক্ষে ২ ঘণ্টা!"',
-  '💼 "ভবিষ্যতের সিইও হতে গেলে কি নামতা মুখস্থ করতে হয়?"',
-  '😴 "বই খুললেই চোখে ঘুম আসার কারণ এখনো বিজ্ঞানীরা খুঁজে পায়নি!"',
+  '🤔 "হোমওয়ার্ক কি নিজে নিজে হয়ে যাওয়ার কোনো AI আপডেট আসছে?"',
+  '🥪 "পড়া মুখস্থের চেয়ে টিফিনের রুটিনটাই বেশি ভালো মুখস্থ!"',
+  '⚽ "আম্মুর কাছে ৫ মিনিট মানে আমার ঘড়িতে ২ ঘণ্টা!"',
+  '😴 "বইয়ের মলাট খুললেই চোখে ঘুম আসার রোগটা কবে সারবে?"',
+  '💼 "সিইও হতে গেলে কি সত্যিই অঙ্ক করতে হয়? 😰"',
 ]
 
 const EXCUSES = [
+  '🍃 "স্যার, খাতাটা কাল টেবিলেই ছিল — মনে হয় বাতাসে উড়ে গেছে!"',
   '🐈 "একটা বিড়াল আমার পেন্সিল নিয়ে দৌড় দিয়েছে, তাই লেখা হয়নি!"',
   '🛸 "হোমওয়ার্ক খাতাটা রহস্যজনকভাবে ব্যাগের ভেতর অদৃশ্য হয়ে গেছে!"',
   '🔋 "আমার মস্তিষ্ক এখন সফটওয়্যার আপডেট নিচ্ছে — কাল হোমওয়ার্ক হবে!"',
-  '🍪 "বিস্কুট খেতে খেতে ভুল করে অঙ্কের খাতার বদলে ছবি এঁকে ফেলেছি!"',
-  '⚡ "কলমের কালি শেষ হওয়ার ভয়ে আজকে কম লিখেছি!"',
+  '📅 "আজকে মনে হচ্ছে শনিবার, তাই আজকে পড়ার মুড নেই!"',
 ]
 
 const FUN_CARD_PALETTES = [
@@ -55,15 +57,15 @@ const FUN_CARD_PALETTES = [
 
 function getMeterFeedback(energy) {
   if (energy >= 80) {
-    return 'সুপারচার্জড! ⚽ এখন ২ ঘণ্টা টানা খেলার জন্য একদম রেডি!'
+    return 'সুপারচার্জড! ⚽ এখন ২ ঘণ্টা টানা ফাঁকিবাজি ও খেলার জন্য রেডি!'
   }
   if (energy >= 50) {
-    return 'মুড ভালো আছে 😎 — একটা চিপস পেলেই সিইও মোডে চলে যাবো!'
+    return 'মুড দারুণ 😎 — একটা বিস্কুট দিলেই পড়ার ভান করতে পারবো!'
   }
   if (energy >= 25) {
-    return 'সতর্কতা ⚠️: হোমওয়ার্কের কথা শুনেই ব্যাটারি কমে যাচ্ছে...'
+    return 'সতর্কতা ⚠️: হোমওয়ার্কের কথা শুনেই ব্যাটারি নেমে যাচ্ছে...'
   }
-  return 'জরুরি অবস্থা 😴: চোখ বন্ধ হয়ে আসছে! দ্রুত টিফিন ও খেলাধুলা দরকার!'
+  return 'বিপদ সংকেত 😴: বই দেখে চোখ বন্ধ হয়ে আসছে! দ্রুত খেলাধুলা দরকার!'
 }
 
 export default function FunCornerSection({ funContents = [] }) {
@@ -71,6 +73,7 @@ export default function FunCornerSection({ funContents = [] }) {
   const [moodIndex, setMoodIndex] = useState(0)
   const [excuseIndex, setExcuseIndex] = useState(0)
   const [energy, setEnergy] = useState(75)
+  const [ammuMode, setAmmuMode] = useState(false)
 
   const safeIndex = funContents.length > 0 ? spotlightIndex % funContents.length : 0
   const spotlightItem = funContents[safeIndex]
@@ -94,8 +97,8 @@ export default function FunCornerSection({ funContents = [] }) {
         <Reveal>
           <SectionHeading
             eyebrow="মজার কর্নার 🎉"
-            title="৩য় শ্রেণি থেকে কিছু অত্যন্ত গুরুত্বপূর্ণ(!) চিন্তা"
-            subtitle="হোমওয়ার্ক বাঁচানোর কৌশল, অফিশিয়াল কল্পনা আর প্রতিদিনের হাস্যকর সব আপডেট!"
+            title="ফাঁকিবাজি বিভাগ থেকে গুরুত্বপূর্ণ(!) ঘোষণা"
+            subtitle="হোমওয়ার্ক বাঁচানোর গোপন কৌশল, অফিশিয়াল অজুহাত আর ৩য় শ্রেণির হাস্যকর সব আপডেট!"
             centered
           />
 
@@ -255,7 +258,7 @@ export default function FunCornerSection({ funContents = [] }) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-navy-700">
-                        হোমওয়ার্ক না করার মজার অজুহাত 🎭
+                        ফাঁকিবাজি অজুহাত জেনারেটর 🎭
                       </p>
                       <p
                         key={excuseIndex}
@@ -274,6 +277,57 @@ export default function FunCornerSection({ funContents = [] }) {
                     নতুন অজুহাত বানাও 🎲
                   </button>
                 </div>
+              </div>
+
+              <div
+                className={`card-surface card-surface-hover mx-auto flex max-w-3xl flex-col items-start justify-between gap-4 rounded-2xl p-5 transition-colors duration-300 sm:flex-row sm:items-center sm:p-6 ${
+                  ammuMode
+                    ? 'border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/80'
+                    : 'border-rose-200/80 bg-gradient-to-r from-rose-50/75 via-white to-amber-50/70'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                      ammuMode
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-rose-100 text-rose-700'
+                    }`}
+                  >
+                    {ammuMode ? (
+                      <ShieldCheck className="h-5 w-5" />
+                    ) : (
+                      <AlertTriangle className="h-5 w-5" />
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-navy-800">
+                      {ammuMode
+                        ? 'সুশীল ও মনোযোগী ছাত্র মোড চালু 😇📚'
+                        : 'ফাঁকিবাজ সেফটি বাটন (হঠাৎ আম্মু রুমে ঢুকলে চাপুন!) 🚨'}
+                    </p>
+                    <p
+                      key={ammuMode ? 'ammu-on' : 'ammu-off'}
+                      className="animate-text-swap mt-1 font-serif text-sm font-medium text-navy-950"
+                    >
+                      {ammuMode
+                        ? '"২+২=৪, ৪+৪=৮... দেখো আম্মু, আমি একদম মন দিয়ে পড়ছি! 📖😇"'
+                        : '"আপাতত বই বন্ধ! খেলা, টিফিন আর গল্পগুজব মোড চলছে... 🎮⚽"'}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setAmmuMode((prev) => !prev)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-all active:scale-96 ${
+                    ammuMode
+                      ? 'bg-emerald-600 hover:bg-emerald-700'
+                      : 'bg-rose-500 hover:bg-rose-600'
+                  }`}
+                >
+                  {ammuMode ? 'আম্মু চলে গেছে 😮‍💨' : 'আম্মু আসছে! 🚨'}
+                </button>
               </div>
             </div>
           )}
