@@ -1,4 +1,16 @@
-import { Compass, GraduationCap, Lightbulb, MapPin, Rocket, School, User } from 'lucide-react'
+import {
+  Compass,
+  Gamepad2,
+  GraduationCap,
+  Lightbulb,
+  MapPin,
+  Moon,
+  Rocket,
+  School,
+  Sun,
+  User,
+  Utensils,
+} from 'lucide-react'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
 
@@ -42,6 +54,33 @@ const DETAIL_THEMES = [
   'border-amber-200/70 bg-amber-50/50 hover:bg-amber-50/85',
 ]
 
+const DAILY_ROUTINE = [
+  {
+    icon: Sun,
+    time: 'সকাল',
+    text: 'জুতা আর মোজা খোঁজা 🔍',
+    bg: 'border-amber-200/75 bg-amber-50/60',
+  },
+  {
+    icon: Utensils,
+    time: 'দুপুর',
+    text: 'টিফিন বক্স ফিনিশ করা 🍱',
+    bg: 'border-sky-200/80 bg-sky-50/75',
+  },
+  {
+    icon: Gamepad2,
+    time: 'বিকাল',
+    text: '"আর ৫ মিনিট" বলে ২ ঘণ্টা খেলা ⚽',
+    bg: 'border-teal-200/75 bg-teal-50/55',
+  },
+  {
+    icon: Moon,
+    time: 'রাত',
+    text: 'বইয়ের পাতার ওপর ঘুম 😴',
+    bg: 'border-indigo-200/75 bg-indigo-50/55',
+  },
+]
+
 export default function AboutSection({ profile }) {
   const details = [
     { icon: User, label: 'নাম', value: profile?.name || 'তাহিম' },
@@ -70,22 +109,77 @@ export default function AboutSection({ profile }) {
                 subtitle="কোনো বাড়িয়ে বলা কথা নেই — স্কুলের খাতা আর মায়ের সাক্ষী অনুযায়ী যা সত্যি, সেটাই এখানে লেখা!"
               />
 
-              <blockquote className="card-surface-hover mt-6 rounded-2xl border border-sky-border bg-gradient-to-br from-sky-soft via-white to-sky-tint/60 p-6">
-                <p className="font-serif text-lg leading-relaxed text-navy-950 italic">
+              <blockquote className="card-surface-hover relative mt-6 overflow-hidden rounded-2xl border border-sky-border bg-gradient-to-br from-sky-soft via-white to-sky-tint/60 p-6">
+                <span
+                  className="pointer-events-none absolute top-3 right-4 font-serif text-5xl text-sky-200 select-none"
+                  aria-hidden="true"
+                >
+                  &ldquo;
+                </span>
+                <p className="relative font-serif text-lg leading-relaxed text-navy-950 italic">
                   &ldquo;{aboutDescription}&rdquo;
                 </p>
                 <footer className="mt-3 text-xs font-bold text-navy-700">
                   &mdash; {profile?.name || 'তাহিম'} (নিজের মুখের বাণী 😄)
                 </footer>
               </blockquote>
+
+              <div className="card-surface mt-6 rounded-2xl border-sky-border/80 bg-gradient-to-b from-white to-sky-soft/45 p-5">
+                <p className="text-xs font-bold text-navy-900">
+                  ⏰ তাহিমের ১ দিনের সত্যিকারের টাইমটেবিল
+                </p>
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+                  {DAILY_ROUTINE.map((slot) => {
+                    const Icon = slot.icon
+                    return (
+                      <div
+                        key={slot.time}
+                        className={`card-surface-hover group rounded-xl border p-3 ${slot.bg}`}
+                      >
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-navy-800">
+                          <Icon className="card-icon-motion h-3.5 w-3.5" />
+                          <span>{slot.time}</span>
+                        </div>
+                        <p className="mt-1 text-xs font-medium text-slate-700">{slot.text}</p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="card-surface rounded-2xl border-sky-border/80 bg-gradient-to-b from-white to-sky-soft/35 p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-                  <div>
-                    <h3 className="text-base font-bold text-navy-950">ব্যক্তিগত পরিচিতি 🪪</h3>
-                    <p className="text-xs text-slate-500">আসল তথ্য, শূন্য ভাগ বানোয়াট!</p>
+              <div className="card-surface relative rounded-2xl border-sky-border/80 bg-gradient-to-b from-white to-sky-soft/35 p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                  <div className="flex items-center gap-3">
+                    <svg
+                      viewBox="0 0 44 44"
+                      className="h-11 w-11 shrink-0 text-navy-900 transition-transform duration-300 hover:rotate-12"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="19"
+                        fill="#E3F1FC"
+                        stroke="#0F294A"
+                        strokeWidth="1.5"
+                        strokeDasharray="3 2"
+                      />
+                      <circle cx="22" cy="22" r="13" fill="#0F294A" />
+                      <path
+                        d="M16.5 22.5L20 26L27.5 18"
+                        stroke="#FFFFFF"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <div>
+                      <h3 className="text-base font-bold text-navy-950">ব্যক্তিগত পরিচিতি 🪪</h3>
+                      <p className="text-xs text-slate-500">আসল তথ্য, শূন্য ভাগ বানোয়াট!</p>
+                    </div>
                   </div>
                   <span className="rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-white">
                     সক্রিয় ছাত্র ✅
@@ -98,7 +192,9 @@ export default function AboutSection({ profile }) {
                     return (
                       <div
                         key={item.label}
-                        className={`card-surface-hover group rounded-xl border p-4 ${DETAIL_THEMES[idx % DETAIL_THEMES.length]}`}
+                        className={`card-surface-hover group rounded-xl border p-4 ${
+                          DETAIL_THEMES[idx % DETAIL_THEMES.length]
+                        }`}
                       >
                         <dt className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                           <span className="card-icon-motion inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white text-navy-800 shadow-2xs">

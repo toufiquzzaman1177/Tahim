@@ -11,8 +11,15 @@ const ACHIEVEMENT_THEMES = [
 
 export default function AchievementsSection({ achievements = [], loading = false }) {
   return (
-    <section id="achievements" className="border-b border-slate-200/80 bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="achievements"
+      className="relative overflow-hidden border-b border-slate-200/80 bg-white py-16 sm:py-24"
+    >
+      <div
+        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-45"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="আমার অর্জন 🏆"

@@ -7,6 +7,12 @@ import { validateContactForm } from '../../lib/validators'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
 
+const SUBJECT_CHIPS = [
+  'হ্যালো বলতে চাই 👋',
+  'টিফিনের সেরা আইডিয়া 🍪',
+  'দারুণ ওয়েবসাইট হয়েছে! 🚀',
+]
+
 export default function ContactSection({ profile, socialLinks = [] }) {
   const { showToast } = useToast()
   const [form, setForm] = useState({
@@ -195,12 +201,26 @@ export default function ContactSection({ profile, socialLinks = [] }) {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="contact-subject"
-                        className="block text-xs font-bold text-navy-900"
-                      >
-                        বিষয়
-                      </label>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label
+                          htmlFor="contact-subject"
+                          className="block text-xs font-bold text-navy-900"
+                        >
+                          বিষয়
+                        </label>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SUBJECT_CHIPS.map((chip) => (
+                            <button
+                              key={chip}
+                              type="button"
+                              onClick={() => setForm((prev) => ({ ...prev, subject: chip }))}
+                              className="rounded-full border border-sky-border bg-sky-soft px-2.5 py-0.5 text-[11px] font-semibold text-navy-800 transition-colors hover:bg-sky-tint"
+                            >
+                              {chip}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                       <input
                         id="contact-subject"
                         type="text"

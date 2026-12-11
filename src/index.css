@@ -34,6 +34,17 @@
   }
 }
 
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(31, 75, 130, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-editorial-grid {
+  background-image: linear-gradient(to right, rgba(197, 224, 246, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 224, 246, 0.28) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
 .card-surface {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -54,12 +65,12 @@
 }
 
 .card-icon-motion {
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .card-icon-motion,
 .card-surface-hover:hover .card-icon-motion {
-  transform: scale(1.1) rotate(-5deg);
+  transform: scale(1.12) rotate(-6deg);
 }
 
 @keyframes floatGentle {
@@ -75,11 +86,31 @@
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0px);
+  }
+}
+
+@keyframes textSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -90,7 +121,7 @@
     transform: scale(0.98);
   }
   50% {
-    opacity: 0.75;
+    opacity: 0.78;
     transform: scale(1.03);
   }
 }
@@ -123,6 +154,16 @@
   animation: fadeSlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.animate-text-swap {
+  animation: textSwap 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-draw-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: drawLine 900ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
 .animate-aura-breath {
   animation: auraBreath 6.5s ease-in-out infinite;
 }
@@ -144,10 +185,13 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gentle,
   .animate-fade-up,
+  .animate-text-swap,
+  .animate-draw-line,
   .animate-aura-breath,
   .animate-marquee,
   .animate-modal-pop {
     animation: none;
+    stroke-dashoffset: 0;
   }
   .card-surface-hover:hover,
   .group:hover .card-icon-motion,

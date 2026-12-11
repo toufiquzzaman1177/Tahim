@@ -8,6 +8,7 @@ import {
   RefreshCw,
   Smile,
   Sparkles,
+  Wand2,
 } from 'lucide-react'
 import EmptyState from '../common/EmptyState'
 import Reveal from '../common/Reveal'
@@ -19,6 +20,14 @@ const QUICK_MOODS = [
   '⚽ "৫ মিনিট খেলা মানে আসলে কমপক্ষে ২ ঘণ্টা!"',
   '💼 "ভবিষ্যতের সিইও হতে গেলে কি নামতা মুখস্থ করতে হয়?"',
   '😴 "বই খুললেই চোখে ঘুম আসার কারণ এখনো বিজ্ঞানীরা খুঁজে পায়নি!"',
+]
+
+const EXCUSES = [
+  '🐈 "একটা বিড়াল আমার পেন্সিল নিয়ে দৌড় দিয়েছে, তাই লেখা হয়নি!"',
+  '🛸 "হোমওয়ার্ক খাতাটা রহস্যজনকভাবে ব্যাগের ভেতর অদৃশ্য হয়ে গেছে!"',
+  '🔋 "আমার মস্তিষ্ক এখন সফটওয়্যার আপডেট নিচ্ছে — কাল হোমওয়ার্ক হবে!"',
+  '🍪 "বিস্কুট খেতে খেতে ভুল করে অঙ্কের খাতার বদলে ছবি এঁকে ফেলেছি!"',
+  '⚡ "কলমের কালি শেষ হওয়ার ভয়ে আজকে কম লিখেছি!"',
 ]
 
 const FUN_CARD_PALETTES = [
@@ -60,6 +69,7 @@ function getMeterFeedback(energy) {
 export default function FunCornerSection({ funContents = [] }) {
   const [spotlightIndex, setSpotlightIndex] = useState(0)
   const [moodIndex, setMoodIndex] = useState(0)
+  const [excuseIndex, setExcuseIndex] = useState(0)
   const [energy, setEnergy] = useState(75)
 
   const safeIndex = funContents.length > 0 ? spotlightIndex % funContents.length : 0
@@ -73,9 +83,14 @@ export default function FunCornerSection({ funContents = [] }) {
   return (
     <section
       id="fun-corner"
-      className="border-b border-slate-200/80 bg-sky-soft/60 py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-slate-200/80 bg-sky-soft/60 py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div
+        className="bg-editorial-dots pointer-events-none absolute inset-0 opacity-60"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="মজার কর্নার 🎉"
@@ -112,12 +127,15 @@ export default function FunCornerSection({ funContents = [] }) {
                   )}
                 </div>
 
-                <p className="mt-5 font-serif text-xl leading-relaxed text-white sm:text-2xl">
+                <p
+                  key={spotlightItem.id || safeIndex}
+                  className="animate-text-swap mt-5 font-serif text-xl leading-relaxed text-white sm:text-2xl"
+                >
                   &ldquo;{spotlightItem.content}&rdquo;
                 </p>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {funContents.map((item, idx) => {
                   const palette = FUN_CARD_PALETTES[idx % FUN_CARD_PALETTES.length]
                   const isSelected = idx === safeIndex
@@ -126,14 +144,18 @@ export default function FunCornerSection({ funContents = [] }) {
                     <article
                       key={item.id}
                       onClick={() => setSpotlightIndex(idx)}
-                      className={`card-surface card-surface-hover group relative cursor-pointer overflow-hidden rounded-2xl p-6 ${
+                      className={`card-surface card-surface-hover group relative cursor-pointer overflow-hidden rounded-2xl p-5 ${
                         palette.bg
                       } ${isSelected ? 'ring-2 ring-navy-800/25' : ''}`}
                     >
                       <span
                         className={`absolute top-0 right-0 left-0 h-1 transition-transform duration-300 ${
                           palette.accent
-                        } ${isSelected ? 'scale-x-100' : 'origin-left scale-x-35 group-hover:scale-x-100'}`}
+                        } ${
+                          isSelected
+                            ? 'scale-x-100'
+                            : 'origin-left scale-x-35 group-hover:scale-x-100'
+                        }`}
                         aria-hidden="true"
                       />
 
@@ -150,7 +172,7 @@ export default function FunCornerSection({ funContents = [] }) {
                 })}
               </div>
 
-              <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+              <div className="grid gap-5 lg:grid-cols-3">
                 <div className="card-surface card-surface-hover group flex flex-col justify-between gap-4 rounded-2xl border-sky-200/90 bg-gradient-to-br from-white via-sky-50/75 to-sky-100/50 p-6">
                   <div className="flex items-start gap-3">
                     <div className="card-icon-motion flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-navy-900">
@@ -160,7 +182,10 @@ export default function FunCornerSection({ funContents = [] }) {
                       <p className="text-xs font-bold text-navy-700">
                         তাহিমের মাথায় এখন কী চলছে? ⚡
                       </p>
-                      <p className="mt-1.5 font-serif text-sm font-medium leading-relaxed text-navy-950">
+                      <p
+                        key={moodIndex}
+                        className="animate-text-swap mt-1.5 font-serif text-sm font-medium leading-relaxed text-navy-950"
+                      >
                         {QUICK_MOODS[moodIndex]}
                       </p>
                     </div>
@@ -190,7 +215,9 @@ export default function FunCornerSection({ funContents = [] }) {
                     <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/90 ring-1 ring-slate-200/80">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ease-out ${
-                          energy >= 50 ? 'bg-navy-800' : 'bg-amber-500'
+                          energy >= 50
+                            ? 'bg-gradient-to-r from-navy-900 to-navy-600'
+                            : 'bg-gradient-to-r from-amber-500 to-orange-400'
                         }`}
                         style={{ width: `${energy}%` }}
                       />
@@ -208,7 +235,7 @@ export default function FunCornerSection({ funContents = [] }) {
                       className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-navy-900 transition-all hover:bg-slate-50 active:scale-97"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
-                      হোমওয়ার্ক দাও 📚
+                      হোমওয়ার্ক 📚
                     </button>
                     <button
                       type="button"
@@ -219,6 +246,33 @@ export default function FunCornerSection({ funContents = [] }) {
                       টিফিন ও খেলা ⚽
                     </button>
                   </div>
+                </div>
+
+                <div className="card-surface card-surface-hover group flex flex-col justify-between gap-4 rounded-2xl border-amber-200/85 bg-gradient-to-br from-white via-amber-50/55 to-orange-50/40 p-6">
+                  <div className="flex items-start gap-3">
+                    <div className="card-icon-motion flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-navy-900">
+                      <Wand2 className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-navy-700">
+                        হোমওয়ার্ক না করার মজার অজুহাত 🎭
+                      </p>
+                      <p
+                        key={excuseIndex}
+                        className="animate-text-swap mt-1.5 font-serif text-sm font-medium leading-relaxed text-navy-950"
+                      >
+                        {EXCUSES[excuseIndex]}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setExcuseIndex((prev) => (prev + 1) % EXCUSES.length)}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-navy-800 active:scale-97"
+                  >
+                    <Wand2 className="h-3.5 w-3.5" />
+                    নতুন অজুহাত বানাও 🎲
+                  </button>
                 </div>
               </div>
             </div>
