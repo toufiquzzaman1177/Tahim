@@ -1,12 +1,9 @@
 import { Suspense, lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import ProtectedRoute from './components/layout/ProtectedRoute'
-import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './context/ToastContext'
 import HomePage from './pages/HomePage'
 
-const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'))
-const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
+const AdminRoutes = lazy(() => import('./routes/AdminRoutes'))
 
 function RouteFallback() {
   return (
@@ -22,25 +19,15 @@ function RouteFallback() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-              <Route
-                path="/admin/dashboard"
-                element={
-                  <ProtectedRoute>
-                    <AdminDashboardPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </ToastProvider>
-      </AuthProvider>
+      <ToastProvider>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/admin/*" element={<AdminRoutes />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </ToastProvider>
     </BrowserRouter>
   )
 }

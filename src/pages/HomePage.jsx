@@ -19,35 +19,40 @@ import {
   DEFAULT_SOCIAL_LINKS,
 } from '../data/defaults'
 import { usePwaInstall } from '../hooks/usePwaInstall'
-import { fetchPublicPortfolioData } from '../lib/portfolioService'
-import { isSupabaseConfigured } from '../lib/supabaseClient'
+import {
+  fetchPublicPortfolioDataFast,
+  getCachedPublicPortfolioData,
+} from '../lib/publicPortfolioApi'
+import { isSupabaseConfigured } from '../lib/supabaseConfig'
 
-export default function HomePage() {
-  const [data, setData] = useState({
+function getInitialPortfolioState() {
+  const cached = getCachedPublicPortfolioData()
+  if (cached) return cached
+  return {
     profile: DEFAULT_PROFILE,
     categories: DEFAULT_CATEGORIES,
     images: DEFAULT_IMAGES,
     achievements: DEFAULT_ACHIEVEMENTS,
     funContents: DEFAULT_FUN_CONTENTS,
     socialLinks: DEFAULT_SOCIAL_LINKS,
-  })
-  const [loading, setLoading] = useState(isSupabaseConfigured)
+  }
+}
+
+export default function HomePage() {
+  const [data, setData] = useState(getInitialPortfolioState)
   const pwa = usePwaInstall()
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
     let active = true
-    fetchPublicPortfolioData()
+    fetchPublicPortfolioDataFast()
       .then((res) => {
         if (active) {
           setData(res)
         }
       })
       .catch(() => {
-        // ডাটাবেস কানেক্ট না থাকলে ডিফল্ট তথ্য দেখানো হবে
-      })
-      .finally(() => {
-        if (active) setLoading(false)
+        // কানেকশন স্লো হলে ক্যাশ বা ডিফল্ট ডেটাই দ্রুত দেখানো হবে
       })
 
     return () => {
@@ -75,9 +80,9 @@ export default function HomePage() {
         <GallerySection
           images={data.images}
           categories={data.categories}
-          loading={loading}
+          loading={false}
         />
-        <AchievementsSection achievements={data.achievements} loading={loading} />
+        <AchievementsSection achievements={data.achievements} loading={false} />
         <FunCornerSection funContents={data.funContents} />
         <ContactSection profile={data.profile} socialLinks={data.socialLinks} />
       </main>

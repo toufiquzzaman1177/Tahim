@@ -3,14 +3,18 @@ import { Sparkles } from 'lucide-react'
 
 const INTRO_KEY = 'tahim-intro-seen'
 
+function shouldSkipIntro() {
+  try {
+    if (sessionStorage.getItem(INTRO_KEY) === '1') return true
+    if (navigator.connection?.saveData) return true
+    return false
+  } catch {
+    return false
+  }
+}
+
 export default function WelcomeIntro({ avatarUrl = '/images/tahim-boss.jpg', name = 'তাহিম' }) {
-  const [phase, setPhase] = useState(() => {
-    try {
-      return sessionStorage.getItem(INTRO_KEY) === '1' ? 'done' : 'visible'
-    } catch {
-      return 'visible'
-    }
-  })
+  const [phase, setPhase] = useState(() => (shouldSkipIntro() ? 'done' : 'visible'))
 
   useEffect(() => {
     if (phase === 'done') return
@@ -21,8 +25,8 @@ export default function WelcomeIntro({ avatarUrl = '/images/tahim-boss.jpg', nam
       // ignore storage errors
     }
 
-    const exitTimer = setTimeout(() => setPhase('exiting'), 1350)
-    const doneTimer = setTimeout(() => setPhase('done'), 1680)
+    const exitTimer = setTimeout(() => setPhase('exiting'), 950)
+    const doneTimer = setTimeout(() => setPhase('done'), 1220)
     return () => {
       clearTimeout(exitTimer)
       clearTimeout(doneTimer)
@@ -35,7 +39,7 @@ export default function WelcomeIntro({ avatarUrl = '/images/tahim-boss.jpg', nam
     <div
       aria-hidden="true"
       onClick={() => setPhase('exiting')}
-      className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-sky-soft via-white to-sky-tint/85 px-6 transition-all duration-300 ease-out ${
+      className={`fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-sky-soft via-white to-sky-tint/85 px-6 transition-all duration-250 ease-out ${
         phase === 'exiting' ? 'pointer-events-none -translate-y-3 opacity-0' : 'opacity-100'
       }`}
     >

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { CheckCircle2, ExternalLink, Globe, Mail, Send, Share2 } from 'lucide-react'
 import { useToast } from '../../context/ToastContext'
-import { submitContactMessage } from '../../lib/portfolioService'
-import { isSupabaseConfigured } from '../../lib/supabaseClient'
+import { submitContactMessageFast } from '../../lib/publicPortfolioApi'
+import { isSupabaseConfigured } from '../../lib/supabaseConfig'
 import { validateContactForm } from '../../lib/validators'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
@@ -51,7 +51,7 @@ export default function ContactSection({ profile, socialLinks = [] }) {
 
     try {
       setSubmitting(true)
-      await submitContactMessage(validation.cleaned)
+      await submitContactMessageFast(validation.cleaned)
       setSubmitted(true)
       setForm({ senderName: '', senderEmail: '', subject: '', message: '' })
       setErrors({})
