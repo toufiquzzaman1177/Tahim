@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import InstallAppPrompt from '../components/common/InstallAppPrompt'
 import Footer from '../components/layout/Footer'
+import MobileBottomNav from '../components/layout/MobileBottomNav'
 import Navbar from '../components/layout/Navbar'
 import AboutSection from '../components/portfolio/AboutSection'
 import AchievementsSection from '../components/portfolio/AchievementsSection'
@@ -15,6 +17,7 @@ import {
   DEFAULT_PROFILE,
   DEFAULT_SOCIAL_LINKS,
 } from '../data/defaults'
+import { usePwaInstall } from '../hooks/usePwaInstall'
 import { fetchPublicPortfolioData } from '../lib/portfolioService'
 
 export default function HomePage() {
@@ -27,6 +30,7 @@ export default function HomePage() {
     socialLinks: DEFAULT_SOCIAL_LINKS,
   })
   const [loading, setLoading] = useState(true)
+  const pwa = usePwaInstall()
 
   useEffect(() => {
     let active = true
@@ -37,7 +41,7 @@ export default function HomePage() {
         }
       })
       .catch(() => {
-        // Keep authentic baseline defaults visible if database cannot be reached yet
+        // ডাটাবেস কানেক্ট না থাকলে ডিফল্ট তথ্য দেখানো হবে
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -55,6 +59,8 @@ export default function HomePage() {
         school={data.profile?.school}
         className={data.profile?.class_name}
         avatarUrl={data.profile?.avatar_url}
+        canPromptInstall={pwa.canPromptInstall}
+        onInstallClick={pwa.promptInstall}
       />
       <main className="flex-1">
         <HeroSection profile={data.profile} />
@@ -69,6 +75,14 @@ export default function HomePage() {
         <ContactSection profile={data.profile} socialLinks={data.socialLinks} />
       </main>
       <Footer profile={data.profile} />
+      <MobileBottomNav />
+      <InstallAppPrompt
+        showBanner={pwa.showBanner}
+        canPromptInstall={pwa.canPromptInstall}
+        isIos={pwa.isIos}
+        onInstall={pwa.promptInstall}
+        onDismiss={pwa.dismissPrompt}
+      />
     </div>
   )
 }

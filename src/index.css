@@ -23,6 +23,8 @@
     color: #0f172a;
     background-color: #ffffff;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
   }
 
   body {
@@ -31,6 +33,12 @@
     background-color: #ffffff;
     color: #0f172a;
     -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 }
 

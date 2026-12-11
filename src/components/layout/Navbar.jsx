@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Download, Menu, X } from 'lucide-react'
 import BrandLogo from '../common/BrandLogo'
 
 const NAV_ITEMS = [
@@ -16,6 +16,8 @@ export default function Navbar({
   school = 'পাবনা জিলা স্কুল',
   className = '৩য় শ্রেণি',
   avatarUrl = '/images/tahim-boss.jpg',
+  canPromptInstall = false,
+  onInstallClick,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -34,7 +36,7 @@ export default function Navbar({
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
@@ -61,7 +63,17 @@ export default function Navbar({
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          {canPromptInstall && (
+            <button
+              type="button"
+              onClick={onInstallClick}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-border bg-sky-soft px-3.5 py-2 text-xs font-bold text-navy-900 transition-colors hover:bg-sky-tint"
+            >
+              <Download className="h-3.5 w-3.5" />
+              অ্যাপ ইনস্টল
+            </button>
+          )}
           <a
             href="#contact"
             className="rounded-xl bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-800"
@@ -70,15 +82,27 @@ export default function Navbar({
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-navy-900 transition-colors hover:bg-sky-soft md:hidden"
-          aria-label={mobileOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {canPromptInstall && (
+            <button
+              type="button"
+              onClick={onInstallClick}
+              className="inline-flex items-center gap-1 rounded-xl border border-sky-border bg-sky-soft px-2.5 py-1.5 text-xs font-bold text-navy-900 active:scale-95"
+            >
+              <Download className="h-3.5 w-3.5" />
+              ইনস্টল
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-navy-900 transition-colors hover:bg-sky-soft active:scale-95"
+            aria-label={mobileOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

@@ -1,0 +1,28 @@
+{
+  "name": "তাহিম — মজার পোর্টফোলিও অ্যাপ",
+  "short_name": "তাহিম",
+  "description": "পাবনা জিলা স্কুলের ৩য় শ্রেণির ছাত্র তাহিমের মজার ব্যক্তিগত পোর্টফোলিও অ্যাপ।",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f9fe",
+  "theme_color": "#0f294a",
+  "lang": "bn",
+  "categories": ["education", "entertainment", "personalization"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
