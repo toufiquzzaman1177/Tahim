@@ -72,9 +72,9 @@ export default function ContactSection({ profile, socialLinks = [] }) {
                 subtitle="শুভেচ্ছা, মজার প্রশ্ন কিংবা টিফিনের নতুন আইডিয়া? নিচের ফর্মে লিখে পাঠিয়ে দাও!"
               />
 
-              <div className="mt-6 rounded-2xl border border-sky-border bg-sky-soft p-6">
+              <div className="card-surface-hover group mt-6 rounded-2xl border border-sky-border bg-gradient-to-br from-sky-soft via-white to-sky-tint/55 p-6">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
+                  <div className="card-icon-motion flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
@@ -86,7 +86,7 @@ export default function ContactSection({ profile, socialLinks = [] }) {
                 </div>
               </div>
 
-              <div className="mt-6 card-surface rounded-2xl p-6">
+              <div className="card-surface card-surface-hover group mt-6 rounded-2xl border-indigo-200/75 bg-gradient-to-br from-white to-indigo-50/45 p-6">
                 <div className="flex items-center gap-2 text-sm font-bold text-navy-950">
                   <Share2 className="h-4 w-4 text-navy-700" />
                   <span>অন্যান্য সোশ্যাল লিংক 🌐</span>

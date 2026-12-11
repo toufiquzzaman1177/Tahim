@@ -4,6 +4,12 @@ import EmptyState from '../common/EmptyState'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
 
+const GALLERY_CARD_TINTS = [
+  'bg-gradient-to-b from-white via-sky-50/45 to-sky-100/55 border-sky-200/90',
+  'bg-gradient-to-b from-white via-indigo-50/35 to-sky-50/65 border-indigo-200/80',
+  'bg-gradient-to-b from-white via-teal-50/35 to-sky-50/65 border-teal-200/80',
+]
+
 export default function GallerySection({ images = [], categories = [], loading = false }) {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [lightboxIndex, setLightboxIndex] = useState(null)
@@ -112,7 +118,9 @@ export default function GallerySection({ images = [], categories = [], loading =
                 {filteredImages.map((item, idx) => (
                   <article
                     key={item.id}
-                    className="card-surface card-surface-hover group overflow-hidden rounded-2xl p-3"
+                    className={`card-surface card-surface-hover group relative overflow-hidden rounded-2xl p-3 ${
+                      GALLERY_CARD_TINTS[idx % GALLERY_CARD_TINTS.length]
+                    }`}
                   >
                     <button
                       type="button"
@@ -130,11 +138,11 @@ export default function GallerySection({ images = [], categories = [], loading =
                       </span>
                     </button>
 
-                    <div className="px-1.5 pt-3.5 pb-1">
+                    <div className="px-1.5 pt-3.5 pb-1.5">
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="text-base font-bold text-navy-950">{item.title}</h3>
                         {item.category?.name && (
-                          <span className="shrink-0 rounded-full border border-sky-border bg-sky-soft px-2.5 py-0.5 text-[11px] font-semibold text-navy-800">
+                          <span className="shrink-0 rounded-full border border-sky-border bg-white px-2.5 py-0.5 text-[11px] font-semibold text-navy-800 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                             {item.category.name}
                           </span>
                         )}

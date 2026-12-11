@@ -3,6 +3,12 @@ import EmptyState from '../common/EmptyState'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
 
+const ACHIEVEMENT_THEMES = [
+  'border-sky-200/90 bg-gradient-to-br from-white via-sky-50/60 to-sky-100/45',
+  'border-teal-200/80 bg-gradient-to-br from-white via-teal-50/50 to-sky-50/50',
+  'border-amber-200/80 bg-gradient-to-br from-white via-amber-50/50 to-sky-50/45',
+]
+
 export default function AchievementsSection({ achievements = [], loading = false }) {
   return (
     <section id="achievements" className="border-b border-slate-200/80 bg-white py-16 sm:py-24">
@@ -35,18 +41,20 @@ export default function AchievementsSection({ achievements = [], loading = false
               />
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {achievements.map((item) => (
+                {achievements.map((item, idx) => (
                   <article
                     key={item.id}
-                    className="card-surface card-surface-hover flex flex-col justify-between rounded-2xl p-6"
+                    className={`card-surface card-surface-hover group flex flex-col justify-between rounded-2xl p-6 ${
+                      ACHIEVEMENT_THEMES[idx % ACHIEVEMENT_THEMES.length]
+                    }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-border bg-sky-soft text-navy-800">
+                        <span className="card-icon-motion flex h-10 w-10 items-center justify-center rounded-xl border border-sky-border bg-white text-navy-800 shadow-2xs">
                           <Award className="h-5 w-5" />
                         </span>
                         {item.category && (
-                          <span className="rounded-full border border-sky-border bg-sky-soft px-3 py-1 text-xs font-semibold text-navy-800">
+                          <span className="rounded-full border border-sky-border bg-white px-3 py-1 text-xs font-semibold text-navy-800 shadow-2xs">
                             {item.category}
                           </span>
                         )}
@@ -63,7 +71,7 @@ export default function AchievementsSection({ achievements = [], loading = false
                     </div>
 
                     {item.achieved_date && (
-                      <div className="mt-5 flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-medium text-slate-500">
+                      <div className="mt-5 flex items-center gap-1.5 border-t border-slate-200/70 pt-3.5 text-xs font-medium text-slate-500">
                         <Calendar className="h-3.5 w-3.5 text-navy-700" />
                         <span>{item.achieved_date}</span>
                       </div>

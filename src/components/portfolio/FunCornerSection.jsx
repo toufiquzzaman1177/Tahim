@@ -1,5 +1,14 @@
 import { useState } from 'react'
-import { BatteryCharging, BookOpen, Brain, Gamepad2, Quote, RefreshCw, Smile, Sparkles } from 'lucide-react'
+import {
+  BatteryCharging,
+  BookOpen,
+  Brain,
+  Gamepad2,
+  Quote,
+  RefreshCw,
+  Smile,
+  Sparkles,
+} from 'lucide-react'
 import EmptyState from '../common/EmptyState'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
@@ -10,6 +19,29 @@ const QUICK_MOODS = [
   '⚽ "৫ মিনিট খেলা মানে আসলে কমপক্ষে ২ ঘণ্টা!"',
   '💼 "ভবিষ্যতের সিইও হতে গেলে কি নামতা মুখস্থ করতে হয়?"',
   '😴 "বই খুললেই চোখে ঘুম আসার কারণ এখনো বিজ্ঞানীরা খুঁজে পায়নি!"',
+]
+
+const FUN_CARD_PALETTES = [
+  {
+    bg: 'border-sky-200/90 bg-gradient-to-br from-white via-sky-50/70 to-sky-100/55',
+    badge: 'border-sky-200 bg-sky-100/80 text-navy-900',
+    accent: 'bg-sky-400',
+  },
+  {
+    bg: 'border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50/55 to-sky-50/60',
+    badge: 'border-indigo-200 bg-indigo-100/70 text-navy-900',
+    accent: 'bg-indigo-400',
+  },
+  {
+    bg: 'border-amber-200/80 bg-gradient-to-br from-white via-amber-50/60 to-orange-50/45',
+    badge: 'border-amber-200 bg-amber-100/75 text-navy-900',
+    accent: 'bg-amber-400',
+  },
+  {
+    bg: 'border-teal-200/80 bg-gradient-to-br from-white via-teal-50/55 to-sky-50/55',
+    badge: 'border-teal-200 bg-teal-100/75 text-navy-900',
+    accent: 'bg-teal-400',
+  },
 ]
 
 function getMeterFeedback(energy) {
@@ -62,9 +94,9 @@ export default function FunCornerSection({ funContents = [] }) {
             </div>
           ) : (
             <div className="mt-10 space-y-8">
-              <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl bg-navy-950 p-6 text-white shadow-lg transition-all duration-300 sm:p-8">
+              <div className="card-surface-hover mx-auto max-w-3xl overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 p-6 text-white shadow-lg sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-sky-200">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold text-sky-200">
                     <Quote className="h-3.5 w-3.5" />
                     {spotlightItem.label}
                   </span>
@@ -86,28 +118,42 @@ export default function FunCornerSection({ funContents = [] }) {
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {funContents.map((item, idx) => (
-                  <article
-                    key={item.id}
-                    onClick={() => setSpotlightIndex(idx)}
-                    className={`card-surface card-surface-hover cursor-pointer rounded-2xl p-6 ${
-                      idx === safeIndex ? 'ring-2 ring-navy-700/20 border-sky-border' : ''
-                    }`}
-                  >
-                    <span className="inline-block rounded-full border border-sky-border bg-sky-soft px-3 py-1 text-xs font-semibold text-navy-800">
-                      {item.label}
-                    </span>
-                    <p className="mt-4 font-serif text-base leading-relaxed text-navy-950">
-                      {item.content}
-                    </p>
-                  </article>
-                ))}
+                {funContents.map((item, idx) => {
+                  const palette = FUN_CARD_PALETTES[idx % FUN_CARD_PALETTES.length]
+                  const isSelected = idx === safeIndex
+
+                  return (
+                    <article
+                      key={item.id}
+                      onClick={() => setSpotlightIndex(idx)}
+                      className={`card-surface card-surface-hover group relative cursor-pointer overflow-hidden rounded-2xl p-6 ${
+                        palette.bg
+                      } ${isSelected ? 'ring-2 ring-navy-800/25' : ''}`}
+                    >
+                      <span
+                        className={`absolute top-0 right-0 left-0 h-1 transition-transform duration-300 ${
+                          palette.accent
+                        } ${isSelected ? 'scale-x-100' : 'origin-left scale-x-35 group-hover:scale-x-100'}`}
+                        aria-hidden="true"
+                      />
+
+                      <span
+                        className={`mt-1 inline-block rounded-full border px-3 py-1 text-xs font-semibold transition-transform duration-200 group-hover:scale-105 ${palette.badge}`}
+                      >
+                        {item.label}
+                      </span>
+                      <p className="mt-4 font-serif text-base leading-relaxed text-navy-950">
+                        {item.content}
+                      </p>
+                    </article>
+                  )
+                })}
               </div>
 
               <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
-                <div className="card-surface flex flex-col justify-between gap-4 rounded-2xl border-sky-border bg-white p-6">
+                <div className="card-surface card-surface-hover group flex flex-col justify-between gap-4 rounded-2xl border-sky-200/90 bg-gradient-to-br from-white via-sky-50/75 to-sky-100/50 p-6">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-tint text-navy-900">
+                    <div className="card-icon-motion flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-navy-900">
                       <Brain className="h-5 w-5" />
                     </div>
                     <div>
@@ -129,19 +175,19 @@ export default function FunCornerSection({ funContents = [] }) {
                   </button>
                 </div>
 
-                <div className="card-surface flex flex-col justify-between gap-4 rounded-2xl border-sky-border bg-white p-6">
+                <div className="card-surface card-surface-hover group flex flex-col justify-between gap-4 rounded-2xl border-indigo-200/85 bg-gradient-to-br from-white via-indigo-50/55 to-sky-50/60 p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-700">
-                        <BatteryCharging className="h-4 w-4" />
+                        <BatteryCharging className="card-icon-motion h-4 w-4" />
                         তাহিমের এনার্জি মিটার 📊
                       </span>
-                      <span className="rounded-full bg-sky-soft px-2.5 py-0.5 text-xs font-bold text-navy-900">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-navy-900 shadow-2xs">
                         {energy}%
                       </span>
                     </div>
 
-                    <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/90 ring-1 ring-slate-200/80">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ease-out ${
                           energy >= 50 ? 'bg-navy-800' : 'bg-amber-500'
@@ -159,7 +205,7 @@ export default function FunCornerSection({ funContents = [] }) {
                     <button
                       type="button"
                       onClick={() => setEnergy((prev) => Math.max(5, prev - 25))}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-navy-900 transition-all hover:bg-slate-100 active:scale-97"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-navy-900 transition-all hover:bg-slate-50 active:scale-97"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       হোমওয়ার্ক দাও 📚
